@@ -20,6 +20,11 @@
 # --- Operator-internal scratch anywhere (defense in depth) ----------
 # Even if a _work/ dir appears outside companies/, never commit it.
 **/_work/
+# Exception: the demo engagement's contract is the committed GOLDEN example
+# for check-contract.mjs and the eval harness (demo is fictional).
+!/demo/_work/
+/demo/_work/*
+!/demo/_work/contract.json
 
 # --- OS / editor cruft ----------------------------------------------
 .DS_Store
@@ -44,3 +49,14 @@
 # identifiers; keep them local, never publish.
 /process/research/design-critique.md
 /process/research/legacy-pipeline-brief.md
+
+# --- Audit registers that cite live client engagements --------------
+# The committed ADR (adr-001-*) is client-clean; the full findings
+# register quotes real engagement paths/claims and stays local.
+/process/research/audit-2026-07-findings-register.md
+
+# --- Engagement-specific one-off workflows (contain client gate text) ---
+# Generic pipeline scripts (00..03, 02b-blogs) are committed; per-client
+# patch/recovery scripts hardcode confidential gate text and stay local.
+/process/workflows/01b-elevate-defense.js
+/process/workflows/02b-blogs-recover.js

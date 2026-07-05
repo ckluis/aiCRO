@@ -1,0 +1,69 @@
+{
+ "runTag": "2026-07-02b",
+ "variant": "baseline",
+ "source": "local-reference-engagement",
+ "tiers": [
+  "sonnet",
+  "haiku"
+ ],
+ "results": [
+  {
+   "task": "chapter",
+   "tier": "sonnet",
+   "variant": "baseline",
+   "checks": {
+    "assembler-accepts": true,
+    "postcondition-2kb": true,
+    "dealmath-machine-checkable": false,
+    "gate-clean": true,
+    "schema-manifest": true
+   },
+   "passed": 4,
+   "total": 5
+  },
+  {
+   "task": "gtm",
+   "tier": "sonnet",
+   "variant": "baseline",
+   "checks": {
+    "slide-contract": true,
+    "copyblocks-present": true,
+    "dealmath-machine-checkable": false,
+    "links-clean": true,
+    "jargon-clean": true,
+    "schema-manifest": true
+   },
+   "passed": 5,
+   "total": 6
+  },
+  {
+   "task": "chapter",
+   "tier": "haiku",
+   "variant": "baseline",
+   "checks": {
+    "assembler-accepts": true,
+    "postcondition-2kb": true,
+    "dealmath-machine-checkable": false,
+    "gate-clean": true,
+    "schema-manifest": true
+   },
+   "passed": 4,
+   "total": 5
+  },
+  {
+   "task": "gtm",
+   "tier": "haiku",
+   "variant": "baseline",
+   "checks": {
+    "slide-contract": true,
+    "copyblocks-present": true,
+    "dealmath-machine-checkable": false,
+    "links-clean": false,
+    "jargon-clean": false,
+    "schema-manifest": true
+   },
+   "passed": 3,
+   "total": 6
+  }
+ ]
+}

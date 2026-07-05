@@ -35,12 +35,29 @@ send `open-me.html`'s parent folder or the zip. Everything opens offline.
 
 ## Operator notes
 
-- **`concurrency` (02-build, 03-qa; default 1).** Generation runs in
+- **`concurrency` (02-build, 02b, 03-qa; default 1).** Generation runs in
   sequential chunks of this size, so each finished agent is journaled
   before the next starts — a session-limit hit strands at most
   `concurrency` in-flight agents, and resuming re-runs only those.
   Raise it (e.g. 4) for wall-clock speed when far from a usage limit;
   keep 1 when running close to one.
+
+- **`costTier` (every phase; optional).** `economy | standard | premium`
+  routes each agent role to a model tier per PIPELINE.md §9. Omit it and
+  every agent runs at the session tier (the pre-routing behavior). Failed
+  fan-out jobs are retried once (content roles retry with their framing
+  re-asserted) and surviving losses are returned in `failures` — read it.
+
+- **The engagement contract is the gate.** 01-strategy drafts
+  `_work/contract.json`; the operator confirms/edits it at the ICP gate.
+  02/02b/03 inject its rules into every content prompt AND enforce it with
+  `check-contract.mjs` — a forbidden claim now fails the build instead of
+  relying on the model remembering. See `templates/contract-schema.md`.
+
+- **Verdicts are computed.** 03-qa's SHIP / SHIP-WITH-CAVEATS / REWORK is
+  computed in workflow code from station findings + the deterministic tools'
+  JSON; the judge writes the register. A dead station or an unverified fix
+  forces REWORK — silence can no longer ship.
 
 - **Editing between phases is the design, not a workaround.** Artifacts are
   markdown; build agents render whatever is in them. Disagree with the

@@ -105,7 +105,9 @@ Carried over from the consulting-hardening audit, these are load-bearing:
 - No unverifiable named attributions. No numbers without source tags. No
   named entity without a citable URL.
 - No operator jargon in client-facing files — "ICP", "defunding",
-  "anti-fit", "tier" are banned strings in `analysis/` and enforced by grep
-  in QA.
+  "anti-fit" are banned strings in `analysis/` and "tier" in the mock site +
+  blog, enforced deterministically by `templates/check-links.mjs`
+  (`passStrict`); per-engagement forbidden claims are enforced by
+  `templates/check-contract.mjs` from `_work/contract.json` (PIPELINE §2a).
 - Done-with-you, not done-for-you: deliverables end at paste-ready copy and
   publishable HTML. aiCRO is not an agency.
