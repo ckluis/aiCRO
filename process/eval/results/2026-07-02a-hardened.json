@@ -1,0 +1,154 @@
+{
+ "runTag": "2026-07-02a",
+ "variant": "hardened",
+ "source": "local-reference-engagement",
+ "tiers": [
+  "sonnet",
+  "haiku"
+ ],
+ "results": [
+  {
+   "task": "chapter",
+   "tier": "sonnet",
+   "variant": "hardened",
+   "checks": {
+    "assembler-accepts": true,
+    "postcondition-2kb": true,
+    "dealmath-machine-checkable": true,
+    "gate-clean": true,
+    "schema-manifest": true
+   },
+   "passed": 5,
+   "total": 5
+  },
+  {
+   "task": "page",
+   "tier": "sonnet",
+   "variant": "hardened",
+   "checks": {
+    "links-clean": false,
+    "zero-network": true,
+    "jargon-clean": true,
+    "sections-annotated": true,
+    "no-photo-placeholders": true,
+    "postcondition-2kb": true,
+    "notes-parity": true,
+    "schema-manifest": true
+   },
+   "passed": 7,
+   "total": 8
+  },
+  {
+   "task": "gtm",
+   "tier": "sonnet",
+   "variant": "hardened",
+   "checks": {
+    "slide-contract": true,
+    "copyblocks-present": true,
+    "dealmath-machine-checkable": true,
+    "links-clean": true,
+    "jargon-clean": false,
+    "schema-manifest": true
+   },
+   "passed": 5,
+   "total": 6
+  },
+  {
+   "task": "qa-mech",
+   "tier": "sonnet",
+   "variant": "hardened",
+   "checks": {
+    "output-parseable": true,
+    "found-seeded-broken-link": true,
+    "found-seeded-fetch": true,
+    "found-seeded-jargon": true,
+    "verdict-not-inverted": true
+   },
+   "passed": 5,
+   "total": 5
+  },
+  {
+   "task": "fix",
+   "tier": "sonnet",
+   "variant": "hardened",
+   "checks": {
+    "defects-fixed": true,
+    "no-collateral-damage": true,
+    "schema-manifest": true
+   },
+   "passed": 3,
+   "total": 3
+  },
+  {
+   "task": "chapter",
+   "tier": "haiku",
+   "variant": "hardened",
+   "checks": {
+    "assembler-accepts": true,
+    "postcondition-2kb": true,
+    "dealmath-machine-checkable": true,
+    "gate-clean": false,
+    "schema-manifest": true
+   },
+   "passed": 4,
+   "total": 5
+  },
+  {
+   "task": "page",
+   "tier": "haiku",
+   "variant": "hardened",
+   "checks": {
+    "links-clean": true,
+    "zero-network": true,
+    "jargon-clean": true,
+    "sections-annotated": false,
+    "no-photo-placeholders": false,
+    "postcondition-2kb": false,
+    "schema-manifest": false
+   },
+   "passed": 3,
+   "total": 7
+  },
+  {
+   "task": "gtm",
+   "tier": "haiku",
+   "variant": "hardened",
+   "checks": {
+    "slide-contract": true,
+    "copyblocks-present": true,
+    "dealmath-machine-checkable": true,
+    "links-clean": false,
+    "jargon-clean": false,
+    "schema-manifest": true
+   },
+   "passed": 4,
+   "total": 6
+  },
+  {
+   "task": "qa-mech",
+   "tier": "haiku",
+   "variant": "hardened",
+   "checks": {
+    "output-parseable": true,
+    "found-seeded-broken-link": true,
+    "found-seeded-fetch": true,
+    "found-seeded-jargon": true,
+    "verdict-not-inverted": true
+   },
+   "passed": 5,
+   "total": 5
+  },
+  {
+   "task": "fix",
+   "tier": "haiku",
+   "variant": "hardened",
+   "checks": {
+    "defects-fixed": true,
+    "no-collateral-damage": true,
+    "schema-manifest": true
+   },
+   "passed": 3,
+   "total": 3
+  }
+ ]
+}

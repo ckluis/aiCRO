@@ -64,6 +64,31 @@ conservative defaults.
   the operator confirms. This gate has caught real errors; it is not
   optional.
 
+## 2a. The engagement contract (machine-checkable)
+
+Everything the pipeline used to trust the executing model to remember —
+forbidden claims (the "binding gate"), naming rules, the confirmed ICP set
+with deal-math envelopes, depth budget, modes — lives in
+`companies/<slug>/_work/contract.json` and is enforced by a deterministic
+linter, `templates/check-contract.mjs`, at build time and QA time. Schema and
+authoring guide: `templates/contract-schema.md`; committed golden example:
+`demo/_work/contract.json`.
+
+- **Gate rules are data, not prompts.** `forbid` and fail-closed
+  `requireContext` regex rules, with `allow` escapes, per-rule scope globs,
+  and sentence-scoped `attributedTo` (an article may honestly say a
+  competitor holds a certification; the subject may not claim it).
+- **Deal math re-multiplies.** Every new `.dealmath` strip carries
+  `data-check="deal*peryr[*margin]=total"`; the linter re-multiplies it and
+  requires the stated total in the visible text.
+- **NDA-gated names** are blockers in public scopes (mock site + blog), raw
+  scan — comments included, because shipped source is paste-able.
+- The contract stays in `_work/` (never ships, never committed), so
+  client-confidential rules never touch workflow scripts or the public repo.
+
+The linter's JSON verdict — not an agent's summary of it — is what the
+workflows gate on (§8).
+
 ## 3. Phase 01 — strategy
 
 **Script:** `workflows/01-strategy.js` · **Args:** `{slug, date, sizeTier}`
@@ -213,7 +238,34 @@ exist** — QA validates the manifest, not vibes.
 5. **Verdict** — SHIP / SHIP-WITH-CAVEATS / REWORK written to
    `_work/qa/verdict.md` with the caveat list.
 
-## 9. Versioning & reruns
+## 9. Model-tier routing (`costTier`)
+
+Every workflow accepts `costTier: economy | standard | premium`. **Omit it and
+nothing changes** — all agents run at the session tier, exactly as before. Set
+it and each agent role routes to a model + effort by class:
+
+| Class | what it does | economy | standard | premium |
+|---|---|---|---|---|
+| T-RUNNER | run a command, stat files, transcribe verbatim | haiku/low | haiku/low | haiku/low |
+| T-FIX | apply a named, located fix | haiku/low | sonnet/low | sonnet/med |
+| T-WRITE | render an artifact through a contract + shell | sonnet/med | sonnet/med | opus/high |
+| T-REASON | strategy judgment (diagnosis, positioning, ICP math, briefs, blog plans) | sonnet/high | opus/high | opus/high |
+| T-JUDGE | adversarial review (panel, auditors, re-verification) | sonnet/high | opus/high | opus/high |
+
+Fallback chain when a model is unavailable: strongest → opus → sonnet;
+haiku → sonnet. The routing table lives as a `TIERS` block at the top of each
+workflow script (scripts are self-contained); this section is the policy of
+record — keep them in sync.
+
+**Why routing alone is safe at lower tiers:** the floor is not the model, it is
+the deterministic layer — the contract linter (§2a), the strict link checker,
+the loud assemblers, the post-condition checks after every fan-out, and the
+computed QA verdict. A weaker model that under-delivers or drifts is caught by
+tooling, not by hoping a stronger model notices. `process/eval/` measures the
+per-tier delta on the demo engagement; consult its results before dropping a
+role's tier further.
+
+## 10. Versioning & reruns
 
 Artifacts are the source of truth. To revise: edit the artifact, re-run
 `02-build` (idempotent; agents overwrite their own outputs), re-run `03-qa`.

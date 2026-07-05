@@ -132,6 +132,11 @@ small, .small { font-family: var(--sans); font-size: .78rem; color: var(--ink-2)
 /* tables */
 table { border-collapse: collapse; width: 100%; font: .86rem/1.5 var(--sans); }
 .exhibit table { border: 0; }
+/* On phones, let a wide deck table scroll inside its slide instead of forcing
+   horizontal overflow on the whole page (decks only; book/plan/print unaffected). */
+@media (max-width: 640px) {
+  .slide table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 th {
   text-align: left;
   font: 600 .68rem/1.4 var(--sans);

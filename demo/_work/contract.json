@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "engagement": { "slug": "demo", "subject": "Marigold Home Cleaning", "domain": "marigoldhome.co", "date": "2026-06-09" },
+  "modes": { "sensitive": false, "costTier": "standard", "sizeTier": "S" },
+  "gate": {
+    "rules": [
+      { "id": "no-superlative-claims", "type": "forbid",
+        "pattern": "\\b(award-winning|#1 in|best in (town|the Triangle)|guaranteed results)\\b",
+        "scope": ["analysis/**", "open-me.html"], "severity": "blocker",
+        "why": "evidence discipline — no unverifiable superlatives" },
+      { "id": "retention-stat-qualified", "type": "requireContext",
+        "term": "\\b94%\\b",
+        "context": "past six months|still with us|measured|estimate",
+        "window": 160, "scope": ["analysis/**", "open-me.html"], "severity": "major",
+        "why": "the retention stat always travels with its basis" }
+    ]
+  },
+  "jargon": { "banned": ["\\bLTV\\b"], "scope": ["analysis/gtm/**"] },
+  "icps": [
+    { "slug": "households", "name": "Recurring busy households", "rank": 1, "primary": true, "gtmDepth": "full",
+      "dealMath": { "deal": [149, 149], "perYear": [26, 26], "annual": [3874, 3874] } },
+    { "slug": "realtors", "name": "Realtors", "rank": 2, "primary": false, "gtmDepth": "light",
+      "dealMath": { "deal": [329, 329], "perYear": [24, 24], "annual": [7896, 7896] } },
+    { "slug": "str-hosts", "name": "Short-term-rental hosts", "rank": 3, "primary": false, "gtmDepth": "light",
+      "dealMath": { "deal": [119, 119], "perYear": [72, 72], "annual": [8568, 8568] } },
+    { "slug": "post-renovation", "name": "Post-renovation cleanup", "rank": 4, "primary": false, "gtmDepth": "light" },
+    { "slug": "one-time", "name": "One-time deep cleans", "rank": 5, "primary": false, "gtmDepth": "none" }
+  ],
+  "depth": {},
+  "naming": { "requireCitation": [], "ndaGated": [],
+    "publicScopes": ["analysis/website/site/**", "analysis/blog/**"] },
+  "contentSafety": { "framingRegister": "", "reframeHints": {} }
+}

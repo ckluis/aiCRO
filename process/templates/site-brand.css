@@ -29,7 +29,10 @@
    Everything below the token block is the proven component system — leave it.
    ========================================================================== */
 
-:root {
+/* :host keeps the tokens alive inside the guided preview's shadow DOM —
+   :root alone resolves to nothing there and the brand palette silently
+   disappears (found+fixed in a live engagement; belongs in the template). */
+:host, :root {
   /* ---- ink ---- */
   --ink:    #1d2733;   /* near-black, slight cool */
   --ink-2:  #44505d;
