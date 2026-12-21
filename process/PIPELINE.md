@@ -1,5 +1,11 @@
 # aiCRO Pipeline
 
+> **Start with the brief, not here.** This is the longer package from version 1.
+> The customer brief in [`skills/brief/`](../skills/brief/SKILL.md) now decides who to go after. Use
+> this pipeline only once outreach has shown that the chosen group is right. If
+> `companies/<slug>/brief.json` exists, the strategy phase takes its chosen
+> customer from there and writes a full sales kit for that group only.
+
 Four phases, each an executable Workflow script in `workflows/`. The operator
 runs them in order and reads one gate document between phases. Everything
 else is autonomous.

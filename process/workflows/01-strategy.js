@@ -78,6 +78,11 @@ ${priorWork ? `PRIOR ENGAGEMENT: ${priorWork} contains an earlier version of thi
 Read the artifacts relevant to yours. Treat conclusions as hypotheses to confirm,
 correct, or discard against current evidence — named defects in the prior version
 must NOT survive into yours.` : ''}
+CUSTOMER BRIEF: if ${root}/companies/${slug}/brief.json exists, read it first. Its
+decision.pick is the Primary, and only that group gets gtmDepth "full". Its
+decision.notChasing groups get no hours. If results.json is beside it, those
+results outrank every estimate. Do not re-rank the groups without new evidence;
+if you find some, raise it as a flag for the operator instead.
 Voice: bug-tracker candor, named entities, verbatim evidence, zero filler.
 Write markdown dense enough that a build agent can render your artifact without
 asking questions. Return ONLY the manifest — your file is the product.`

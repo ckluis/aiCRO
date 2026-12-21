@@ -1,0 +1,12 @@
+{
+  "name": "aicro",
+  "description": "aiCRO: the right customer first, the plan to win them second, website fixes third.",
+  "owner": { "name": "Chris Kluis" },
+  "plugins": [
+    {
+      "name": "aicro",
+      "source": "./",
+      "description": "Pick the right customer for any company, plan how to win them, then fix only the parts of the website that get in the way."
+    }
+  ]
+}

@@ -1,119 +1,86 @@
-<div align="center">
-
 # aiCRO
 
-**Point it at a website. Get a full consulting engagement.**
+**Find the right customer before you fix the website.**
 
-aiCRO is an open-source **AI growth-consulting engine**. Give it a URL and it
-produces the deliverable a consulting firm hands over — website analysis,
-positioning, ICP & sales strategy, and a per-segment go-to-market kit —
-delivered as self-contained HTML that opens from `file://` with zero server,
-zero CDN, zero dependencies.
+Give aiCRO any company's web address. It answers three questions, in this order:
 
-[See a real engagement →](demo/analysis/website/preview.html) ·
-[The landing page](index.html) ·
-[How it works](process/README.md) ·
-[Run an engagement](process/workflows/RUN.md)
+1. **Who should this company go after?** It compares three to six groups of customers, picks one, and names who to stop chasing.
+2. **How will they win them?** It writes the offer, a list of people or companies to start with, the messages, and two weeks of tasks.
+3. **What on the website gets in the way?** It lists five fixes at most, and only ones that this customer would run into.
 
-</div>
+You get one short brief that opens in any browser.
 
----
+[Read the example brief](https://ckluis.github.io/aiCRO/demo/brief/brief.html) · [See the project page](https://ckluis.github.io/aiCRO/)
 
-## What it produces
+The example company, Marigold Home Cleaning, is fictional.
 
-Five self-contained artifacts per engagement, under `companies/<slug>/`:
+## Run it
 
-| # | Artifact | What it is |
-|---|----------|------------|
-| 0 | **The Cover** — `open-me.html` | One page: the one-number diagnosis, a 20-minute action path, the deliverable map. The only file you have to tell the client about. |
-| 1 | **The Book** — `book/index.html` | A single-file consulting book — cover, numbered chapters, captioned exhibits, appendix, glossary. Print-quality; it survives a conference table. |
-| 2 | **The Plan** — `plan/index.html` | The execution plan: access through demand-gen, every task with an owner, a minute count, a day, and a click-path. Persistent checkboxes. |
-| 3 | **The Website** — `website/preview.html` | The rebuilt site rendered inside a **simulated browser** — URL bar, tabs, device toggle — with a scroll-synced **guidance sidebar** explaining what each section does and why, citing the book. The raw site also ships standalone, ready to publish. |
-| 4 | **GTM Kits** — `gtm/<group>.html` | One presentation per customer group: messaging matrix, paste-ready web copy, marketing angles, LinkedIn posts, blog concepts, email sequences, a channel plan, a 90-day calendar. |
-
-**See the whole thing for a real (fictional) company:** open
-[`demo/open-me.html`](demo/open-me.html) — a complete engagement for *Marigold
-Home Cleaning*, produced with this pipeline.
-
-## Why it's different
-
-This is the second generation of an earlier pipeline, rebuilt around three
-lessons from a 10-firm consulting audit:
-
-- **Adoption beats analysis.** Every deliverable is built backwards from one
-  question: *will a busy owner with 20 spare minutes act on this page?* Insight
-  that sits in a drawer is a failure, not an output.
-- **Show, don't prescribe.** Not "rewrite your hero" — *here is your new hero,
-  inside your rebuilt site, with the reasoning beside it.* The guided
-  simulated-browser preview is the flagship.
-- **Evidence or it doesn't ship.** Every number is tagged `[measured]`,
-  `[benchmark: source]`, or `[estimate]`, or it's cut. Every named company needs
-  a citable URL. A standing arithmetic auditor re-multiplies every deal-math
-  strip. The page that sells aiCRO obeys the same rules — it's
-  zero-dependency and grades its own claims.
-
-## How it works
-
-A four-phase pipeline that runs inside [Claude Code](https://claude.com/claude-code)
-(the Workflow tool), with one human gate:
+You need [Claude Code](https://claude.com/claude-code) and Node 20 or later. Add aiCRO once, inside Claude Code:
 
 ```
-intake ──▶ strategy ──▶ [confirm customer groups] ──▶ build ──▶ QA ──▶ ship
-  │            │                                         │         │
-fact base   artifacts (markdown)                    analysis/*  verdict
+/plugin marketplace add ckluis/aiCRO
+/plugin install aicro@aicro
 ```
 
-Agents read from disk, write to disk, and pass small manifests — so the
-engagement is reproducible, the cost stays bounded relative to the output
-volume, and deterministic assemblers (`build-book.mjs`, `build-preview.mjs`,
-`check-links.mjs`) guarantee a consistent, numbered, cross-linked, print-quality
-whole. Full detail: [`process/README.md`](process/README.md) and
-[`process/PIPELINE.md`](process/PIPELINE.md).
-
-### Quickstart
+Then give it a company:
 
 ```
-companies/<slug>/   ← where engagements are written (gitignored — your client data never leaves your machine)
-process/            ← the framework: specs, design system, templates, and the Workflow scripts that ARE the pipeline
-demo/               ← a complete sample engagement (fictional) you can open and inspect
-index.html          ← this project's own landing page
+/aicro:brief https://example.com
 ```
 
-Run an engagement by following [`process/workflows/RUN.md`](process/workflows/RUN.md):
-point phase `00-intake` at a URL, answer the operator questions, confirm the
-customer-group set at the one gate, then build and QA. The output lands in
-`companies/<slug>/`; zip it (excluding `_work/`) and email it — it opens offline.
+The brief is saved in `companies/<name>/brief.html`, inside the folder you are working in.
 
-## Your client data never enters this repo
+To run it from a copy of this repository instead, start Claude Code with `claude --plugin-dir .`
 
-The pipeline writes real engagements to `companies/<slug>/`, and **all of
-`companies/` is gitignored.** Nothing a client gives you — their URL, their
-customers, their numbers — is ever committed. The only sample in the repo is
-the fictional `demo/`. See [`.gitignore`](.gitignore) and
-[`companies/README.md`](companies/README.md).
+## It works without company data
 
-## What aiCRO refuses to do
+Most companies cannot hand over their jobs and margins. aiCRO starts from what anyone can see: reviews, past work, job posts, forums, prices and competitors.
 
-These refusals are load-bearing, carried over from the consulting-hardening audit:
+Every brief says how sure it is:
 
-- No SWOT, PESTLE, 7S, balanced scorecards, or Blue Ocean theater. The framework
-  rubric ([`process/PIPELINE.md`](process/PIPELINE.md) §6) lists what's in,
-  what's conditional, and what's banned.
-- No upside multiples ("this program is worth $200K"). Breakeven framing only.
-- No unverifiable named attributions. No numbers without source tags. No named
-  entity without a citable URL.
-- No operator jargon in client-facing files (grep-enforced in QA).
-- **Done-with-you, not done-for-you.** aiCRO ends at paste-ready copy and
-  publishable HTML. It is not an agency and refuses to become one.
+| It says | It means |
+| --- | --- |
+| A guess to test | Too little proof that this group buys. The two-week plan is the test |
+| Backed by public evidence | At least two public sources show this group buying |
+| Backed by company records | The company's own sales show that this group buys and is worth it |
 
-## The landing page & demo are part of the repo
+It also lists the questions that could change the answer. If you get answers later, run it again and add them.
 
-`index.html` (this project's own storefront) and `demo/` are hand-tuned static
-HTML — no build step, no dependencies, system fonts only. They are served as
-GitHub Pages from the repo root and double as a worked example of the quality
-bar aiCRO holds. Regenerate the landing after editing its sources with
-`node process/templates/build-landing.mjs .`.
+## How it avoids confident nonsense
+
+The model gathers evidence and writes. Ordinary code decides what is allowed:
+
+- A score without proof cannot go above 1 out of 3. Only company records can show that a group is worth the most.
+- A script opens each public source and looks for the quoted words.
+- Tasks must fit the hours available. Fixes that matter to outreach must come before it.
+- Messages with blanks or stock phrases are rejected.
+- A brief that does not pass is not built.
+
+## After two weeks
+
+Tell Claude how many people were contacted, how many conversations followed and how many were won. aiCRO checks which fixes are live and applies the rule the brief set in advance: carry on, change the message, or move to the next group.
+
+## What is in here
+
+```
+skills/brief/     the process, the method, the checks and the brief's design
+demo/brief/       the example: brief.json and the page built from it
+index.html        the project page, built from assets/ and the example
+process/          the longer package from version 1 (see below)
+companies/        your work. Git ignores it, so client details stay on your machine
+```
+
+```
+node skills/brief/scripts/test.mjs            # test the brief's rules
+node process/templates/tests/run.mjs          # test the longer package's tools
+node process/templates/build-landing.mjs      # rebuild index.html after a change
+```
+
+## The longer package
+
+Version 1 made a consulting book, a 90-day plan, sales kits and a rebuilt website for each company. It is still here, but it is no longer where to start. Use it once outreach has shown that the chosen customer group is right. See [process/workflows/RUN.md](process/workflows/RUN.md), or open [its example](demo/open-me.html).
 
 ## License
 
-[MIT](LICENSE) © 2026 Chris Kluis. Built with aiCRO.
+[MIT](LICENSE) © 2026 Chris Kluis. The Archivo typeface is under the [SIL Open Font License](assets/fonts/archivo-LICENSE.txt).
