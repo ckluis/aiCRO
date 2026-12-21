@@ -7,7 +7,10 @@ this file is **gitignored** — client work never enters the open-source repo.
 ```
 companies/
   <slug>/
-    open-me.html
+    brief.json       ← the customer brief: evidence, choice, plan, fixes
+    brief.html       ← the same brief as a page to open, print or email
+    results.json     ← what happened after two weeks
+    open-me.html     ← the longer package, if you made one
     analysis/        ← the five deliverables (book, plan, website, gtm, shared)
     _work/           ← operator-internal scratch (also gitignored everywhere)
 ```
@@ -15,9 +18,11 @@ companies/
 To see what an engagement looks like, open the committed sample instead:
 
 ```
-demo/open-me.html        # a complete fictional engagement (Northwind Forge)
+demo/brief/brief.html     # the customer brief (Marigold, a fictional company)
+demo/open-me.html         # the longer package for the same company
 ```
 
-Running an engagement: see [`process/workflows/RUN.md`](../process/workflows/RUN.md).
+To make a brief, see the [README](../README.md). For the longer package, see
+[`process/workflows/RUN.md`](../process/workflows/RUN.md).
 The deliverables land here; zip and ship them with `_work/` excluded. Nothing
 in this folder (other than this README) is tracked by git — see `.gitignore`.

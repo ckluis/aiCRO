@@ -1,488 +1,115 @@
-<!DOCTYPE html>
-<!--
-  aiCRO landing page — assembled by process/templates/build-landing.mjs.
-  DO NOT hand-edit index.html; edit this shell or assets/sections/*.html and
-  re-run the assembler. Zero dependencies: system fonts only, no CDN, no
-  webfonts, no framework. Opens from file:// with zero network requests —
-  the storefront practices the product's own values.
--->
+<!doctype html>
+<!-- Built from assets/landing.html by process/templates/build-landing.mjs. Edit that file, not index.html. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aiCRO — a full growth engagement from one URL</title>
-<meta name="description" content="aiCRO turns a URL into a complete, evidence-graded growth engagement — a rebuilt site shown inside a guided preview, a 90-day plan, and a GTM kit per customer group, in a self-contained folder you email. Consulting-grade output, prompt speed, none of the slop.">
-<meta name="color-scheme" content="light">
+<title>aiCRO: find the right customer before you fix the website</title>
+<meta name="description" content="Give aiCRO any company's web address. It picks the customers most worth going after, writes the plan to win them, and lists the few website fixes that matter to them. Free and open source.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="aiCRO — a full growth engagement from one URL">
-<meta property="og:description" content="Point aiCRO at a website and it produces the deliverable a consulting firm hands over — analysis, positioning, a rebuilt site inside a guided preview, and a per-segment go-to-market kit. Evidence-graded. Self-contained. Open-source.">
-<link rel="stylesheet" href="assets/theme.css">
+<meta property="og:title" content="Stop fixing your website for the wrong customer">
+<meta property="og:description" content="aiCRO picks the customers most worth going after, plans how to win them, and lists only the website fixes that matter to them.">
+<link rel="stylesheet" href="assets/landing.css">
 </head>
 <body>
-
-<a href="#main" class="skip-nav">Skip to content</a>
-
-<nav class="topnav" aria-label="Primary">
-  <a class="wordmark" href="./">aiCRO<span class="wordmark-sub">growth engagement engine</span></a>
-  <button class="topnav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="topnav-links">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="topnav-links" id="topnav-links">
-    <a href="#deliverables">What it makes</a>
-    <a href="#how">How it works</a>
-    <a href="https://github.com/ckluis/aiCRO">GitHub</a>
-    <a href="demo/analysis/website/preview.html" class="btn-nav">See the demo</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero">
+<header class="site"><a class="mark" href="./">aiCRO</a><nav aria-label="Main"><a href="#how">How it works</a><a href="#run">Run it</a><a href="https://github.com/ckluis/aiCRO">GitHub</a></nav></header>
+<div class="in">
+  <div>
+    <h1>Stop fixing your website for the wrong customer</h1>
+    <p>Give aiCRO any company’s web address. It picks the customers most worth going after, writes the plan to win them, and lists the few website fixes that matter to them.</p>
+    <div class="go"><a class="btn" href="demo/brief/brief.html">Read an example brief</a><a href="#run">Run it on a company</a></div>
   </div>
-</nav>
+  <figure><ol class="short"><li class="pick"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M70 5C34-3 1 8 1 48c0 40 30 50 60 48 30-2 39-20 38-50C98 12 70 2 38 6"/></svg><span>Busy households on a repeating plan<small>Go after these first</small></span><span class="num" aria-label="82 out of 100">82</span></li><li><span>Short-term rental hosts<small>Next, if the first plan gets no answer</small></span><span class="num" aria-label="73 out of 100">73</span></li><li><span>Real estate agents<small>Serve them, but do not go looking</small></span><span class="num" aria-label="61 out of 100">61</span></li><li><span><s>Homes just renovated</s><small>Stop chasing</small></span><span class="num" aria-label="39 out of 100">39</span></li><li><span><s>One-time deep cleans</s><small>Stop chasing</small></span><span class="num" aria-label="33 out of 100">33</span></li></ol><figcaption>The customer list from our example brief for Marigold Home Cleaning, a fictional company. Scores are out of 100.</figcaption></figure>
+</div>
+</div>
 
 <main id="main">
+<section class="band" id="how"><div class="in">
+  <h2>One brief, three decisions, in this order</h2>
+  <p class="lead">A polished website still loses if it speaks to the wrong people. So aiCRO will not list a single fix until it knows who the fix is for.</p>
 
-<!-- ============================================================================
-  Exhibits 01–03 — hero, self-evidence strip, problem.
-  Copy quoted verbatim from process/research/aicro-positioning.md (§11 C1, §3,
-  §8, §9). Structure per landing-copy-frameworks.md §3. Treatment per
-  process/research/design/art-direction.md §6.1–§6.3. The hero reproduces the
-  HERO DOM CONTRACT exactly so assets/app.js hydrates #hbTabs/#hbHost/#hbGuide.
-============================================================================= -->
+  <article class="step">
+    <div><h3>Who should this company go after?</h3>
+    <p>It compares three to six customer groups on the same five questions: who already buys, who needs it now, who is worth it, who can be reached, and who would choose this company. One group wins. The brief also names who to stop chasing.</p></div>
+    <div class="show"><ul class="crit"><li><b>Already buys</b><span class="dots" role="img" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><p>They wrote most of the reviews, on Marigold’s site and elsewhere.</p></li><li><b>Pressing need</b><span class="dots" role="img" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i></i></span><p>They are asking neighbors for exactly this, but nothing forces a date.</p></li><li><b>Worth winning</b><span class="dots" role="img" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i></i></span><p>$149 × 26 visits is $3,874 a year. What Marigold keeps of that is unknown.</p></li><li><b>Reachable</b><span class="dots" role="img" aria-label="2 of 3"><i class="on"></i><i class="on"></i><i></i></span><p>They gather in a few neighborhood groups, and current customers live next door.</p></li><li><b>Winnable</b><span class="dots" role="img" aria-label="3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span><p>Sending the same two people is the thing they ask for, and customers confirm it.</p></li></ul></div>
+  </article>
+  <article class="step">
+    <div><h3>How will they win them?</h3>
+    <p>The brief names up to ten people, companies or places to start with, and marks the easiest yes. You get the offer, the messages, and two weeks of tasks that fit the hours the company has.</p></div>
+    <div class="show"><b>Day 4. Text to a current customer</b><p class="bubble">Hi [First name], it’s Renata from Marigold. We have room for two more homes near you on your cleaning day. Is there a neighbor who would like the same two people you have? If you introduce us, your next visit is free once they start.</p></div>
+  </article>
+  <article class="step">
+    <div><h3>What on the website gets in the way?</h3>
+    <p>A problem makes the list only if this customer would meet it on the way to buying. Five at most, with the new wording written out. Everything else waits.</p></div>
+    <div class="show"><div class="swap"><div class="old"><b>On the site now</b><span>We clean homes</span></div><div class="new"><b>Change to</b>The same two people clean your home every time. Employed, background-checked and insured. If we miss something, we come back free.</div></div></div>
+  </article>
+</div></section>
 
-<!-- ── Exhibit 01 — HERO · --paper (art-direction §5 + §6.1) ───────────────── -->
-<section class="hero" id="top">
-  <div class="hero-title">
-    <span class="kicker">AI growth-consulting engine</span>
-    <h1>A full growth engagement from one URL — without the 80 hours or the AI slop.</h1>
-    <p class="lede">aiCRO reads the site and produces the whole deliverable — analysis, positioning, a rebuilt site inside a guided preview, and a GTM kit per funded customer group — evidence-graded and self-contained, opening from a file with no server and no install.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="demo/analysis/website/preview.html">See a real engagement</a>
-      <a class="btn btn-ghost" href="https://github.com/ckluis/aiCRO">View on GitHub</a>
-    </div>
-    <p class="hero-proof">
-      <span class="hero-proof-frame">Open it and check the arithmetic yourself — a real engagement, not a guided demo.</span>
-      <span class="hero-proof-result">In the demo, the diagnosis is one number: <span class="tag measured">0 [measured]</span> ways to see a price and book online today — alongside 6 named demand leaks, two critical.</span>
-    </p>
-    <p class="meta">
-      <span>5 deliverables</span>
-      <span>opens from file://</span>
-      <span>zero network requests</span>
-    </p>
+<section class="band wash" id="data"><div class="in">
+  <h2>It works from a web address. It gets sharper with real sales.</h2>
+  <p class="lead">Most companies cannot hand over a clean list of jobs and margins. aiCRO starts with what anyone can see: reviews, past work, job posts, forums and competitors. If sales records turn up later, add them and the ranking is worked out again.</p>
+  <div class="pair">
+    <figure><figcaption><b>From public information only</b>Backed by public evidence. A lead of 9 points, so a close call.</figcaption><ol class="bars"><li class="top"><span>Busy households on a repeating plan</span><span class="num">82</span><i style="--w:82%"></i></li><li><span>Short-term rental hosts</span><span class="num">73</span><i style="--w:73%"></i></li><li><span>Real estate agents</span><span class="num">61</span><i style="--w:61%"></i></li><li><span>Homes just renovated</span><span class="num">39</span><i style="--w:39%"></i></li><li><span>One-time deep cleans</span><span class="num">33</span><i style="--w:33%"></i></li></ol></figure>
+    <figure><figcaption><b>After adding last month’s jobs</b>Backed by company records. A lead of 18 points.</figcaption><ol class="bars"><li class="top"><span>Short-term rental hosts</span><span class="num">94</span><i style="--w:94%"></i></li><li><span>Busy households on a repeating plan</span><span class="num">76</span><i style="--w:76%"></i></li><li><span>Real estate agents</span><span class="num">61</span><i style="--w:61%"></i></li><li><span>Homes just renovated</span><span class="num">39</span><i style="--w:39%"></i></li><li><span>One-time deep cleans</span><span class="num">33</span><i style="--w:33%"></i></li></ol></figure>
   </div>
-  <div class="hero-browser" id="heroBrowser">
-    <div class="hb-chrome">
-      <span class="hb-dots"><i></i><i></i><i></i></span>
-      <div class="hb-tabs" id="hbTabs"></div>
-      <div class="hb-url"><span class="hb-lock">⌂</span><b id="hbDomain">marigoldhome.co</b><span id="hbPath">/</span></div>
-      <div class="hb-devices" role="group" aria-label="Preview width">
-        <button class="hb-dev on" data-dev="desktop">Desktop</button>
-        <button class="hb-dev" data-dev="tablet">Tablet</button>
-        <button class="hb-dev" data-dev="phone">Phone</button>
-      </div>
-    </div>
-    <div class="hb-body">
-      <div class="hb-viewport" id="hbViewport"><div class="hb-frame"><div id="hbHost"><p class="small center"><a href="demo/analysis/website/preview.html">Open the guided preview →</a></p></div></div></div>
-      <aside class="hb-guide" id="hbGuide"></aside>
-    </div>
+  <p class="after">In the example, the answer changes. Rental hosts turned out to be nearly half of recent jobs, and each one left the company more money after travel. The first brief had already named that as the question most likely to change its mind.</p>
+</div></section>
+
+<section class="band" id="checks"><div class="in split">
+  <div><h2>It has to show its evidence</h2>
+  <p class="lead">Fluent guesses are the easy part of AI strategy. aiCRO checks every brief with ordinary code before it will build one.</p>
+  <ul class="plainlist">
+    <li><b>A guess cannot score high.</b> Without proof, a group gets one point out of three on that question.</li>
+    <li><b>Quotes are looked up.</b> A script opens each source and searches for the words.</li>
+    <li><b>The plan has to fit.</b> Tasks that need more hours than the company has are rejected.</li>
+    <li><b>The brief stays short.</b> 2,500 words is the limit. The example is 1,133.</li>
+  </ul></div>
+  <figure class="term"><figcaption>We broke the example in four places and ran the check. This is what it said.</figcaption><pre tabindex="0"><mark>FIX</mark> group renovation: &quot;worth&quot; is scored 3, but its evidence supports 1 at most
+
+<mark>FIX</mark> message 3: uses a stock phrase: &quot;just checking in&quot;
+
+<mark>FIX</mark> tasks: add up to 535 minutes, but two weeks at 3 hours a week is 360
+
+<mark>FIX</mark> fix 2: is planned for day 9, after outreach starts on day 4
+
+<mark>FAIL</mark> 4 to fix</pre></figure>
+</div></section>
+
+<section class="band dark" id="after"><div class="in">
+  <h2>If nobody answers, the brief already says what to do</h2>
+  <p class="lead">Every choice of customer is a bet until someone replies. After two weeks, count the conversations and follow the rule.</p>
+  <ol class="next">
+    <li><b>3 or more conversations</b>Keep the customer and the message. Contact the next 10.</li>
+    <li><b>No conversations</b>Keep the customer. Change the message once.</li>
+    <li><b>Still none</b>Move to the next group on the list and plan again.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="run"><div class="in split">
+  <div><h2>Run it on a company</h2>
+  <p class="lead">aiCRO runs inside Claude Code, so you need that first. Then paste these two lines into it once.</p>
+  <div class="cmd"><pre id="c1">/plugin marketplace add ckluis/aiCRO
+/plugin install aicro@aicro</pre><button type="button" data-copy="c1">Copy</button></div>
+  <p>Now give it any company.</p>
+  <div class="cmd"><pre id="c2">/aicro:brief https://example.com</pre><button type="button" data-copy="c2">Copy</button></div>
+  <p class="small soft">The brief is saved on your computer as one file you can open, print or email.</p></div>
+  <div class="fit">
+    <h3>Good for</h3>
+    <ul class="plainlist"><li>Consultants and agencies who need to know a new client’s market before the first call</li><li>Owners who keep improving the website and see no new customers</li><li>Founders who sell to everyone and want to pick someone</li></ul>
+    <h3>Not for</h3>
+    <ul class="plainlist"><li>Companies with too little public trace to study. It will say so and give you a guess to test</li><li>Anyone who wants outreach sent for them. You check the names and press send</li></ul>
   </div>
-</section>
-
-<!-- ── Exhibit 02 — SELF-EVIDENCE STRIP · DARK SLAB (art-direction §6.2) ───── -->
-<!-- The format facts as proof; the giant numerals are the one emphasis device. -->
-<section class="section slab" id="evidence" data-reveal>
-  <p class="exhibit-marker">
-    <span class="exno">Exhibit 02</span>
-    <span class="rule"></span>
-    <span class="kicker">Counted, not claimed</span>
-  </p>
-  <div class="stat-strip">
-    <div class="stat-strip-head">
-      <h2>The proof is the product’s own facts.</h2>
-      <p class="lede">No customer logos yet, and no invented counts. Every number below is a true fact about what the engine ships — and the work it stands in for is the $10K–$50K, weeks-long engagement a firm bills. The storefront grades itself the way the engine grades a deliverable.</p>
-    </div>
-    <div class="stat-strip-grid">
-      <div class="stat">
-        <span class="num"><em>5</em></span>
-        <span class="label">Self-contained deliverables per engagement — the cover, the book, the plan, the website, and a GTM kit per funded customer group.</span>
-      </div>
-      <div class="stat">
-        <span class="num"><em>4</em><small>phases,</small> <em>1</em><small>gate</small></span>
-        <span class="label">Intake → strategy → build → QA, with a single human gate between strategy and build. Nothing inside a phase needs babysitting.</span>
-      </div>
-      <div class="stat">
-        <span class="num"><em>3</em><small>tags</small> <em>+1</em></span>
-        <span class="label">Three evidence tags — measured, benchmark, estimate — plus the verify-before-publishing gate on any flattering client claim.</span>
-      </div>
-      <div class="stat">
-        <span class="num"><em>0</em></span>
-        <span class="label">Dependencies. Opens from file://, makes zero network requests, survives zip → email → unzip. Nothing phones home.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Exhibit 03 — PROBLEM · --paper (art-direction §6.3, positioning §3 + §8) -->
-<!-- Name the pain vividly to raise PUSH. The .jtbd quote is the one device. -->
-<section class="section" id="problem" data-reveal>
-  <p class="exhibit-marker">
-    <span class="exno">Exhibit 03</span>
-    <span class="rule"></span>
-    <span class="kicker">The problem</span>
-  </p>
-  <div class="section-inner measure">
-    <blockquote class="jtbd">
-      Five sub-30-minute fixes sat undone for 14 months.
-      <cite>The governing fact behind aiCRO — the constraint was never insight. It was owner time and activation energy.</cite>
-    </blockquote>
-
-    <h2>The audit isn’t the hard part. Getting it acted on is.</h2>
-    <p class="lede">A real growth engagement — positioning, ICPs, a sales motion, a rebuilt site, per-segment GTM — takes a skilled human 40–80 hours and a deep bench of frameworks. The people who need it most can’t afford that. The people who could produce it can’t produce it fast enough to be worth their time.</p>
-
-    <p>So the real problem is two-sided: producing the engagement is too slow and expensive, and the engagement that gets produced doesn’t get acted on. The audits that <em>do</em> get made overwhelmingly get ignored.</p>
-    <p>Each escape hatch fails its own way. Doing it yourself assumes 80 hours and framework fluency you don’t have. A raw AI prompt is fast, but it invents numbers, hallucinates competitors with no citable URL, and reads like slop that embarrasses you in front of a client. And a firm is $10K–$50K and weeks of calendar time — and the deliverable is usually a deck that describes what to do, not a finished site you publish. It still ends in a to-do list the owner ignores.</p>
-  </div>
-</section>
-
-<!-- ============================================================================
-  Exhibits 04–06 — solution/benefits, how it works, the deliverable reveal.
-  Copy quoted verbatim from process/research/aicro-positioning.md (§5, §1, §9).
-  Structure per landing-copy-frameworks.md §3 (sections 4–6). Treatment per
-  process/research/design/art-direction.md §6.4–§6.6.
-  One emphasis device per section: §04 the benefit card grid; §05 the pipeline
-  diagram; §06 the 5-deliverable card grid. "See a real engagement" appears
-  verbatim once here (the §06 deliverable-reveal CTA, peak desire).
-============================================================================= -->
-
-<!-- ── Exhibit 04 — SOLUTION / BENEFITS · --paper-2 (art-direction §6.4) ────── -->
-<!-- Benefits as transformations; the .cards grid is the one emphasis device. -->
-<section class="section warm" id="solution" data-reveal>
-  <p class="exhibit-marker">
-    <span class="exno">Exhibit 04</span>
-    <span class="rule"></span>
-    <span class="kicker">What aiCRO does</span>
-  </p>
-  <div class="section-inner">
-    <h2 class="measure">The deliverable a firm hands over — at a prompt’s speed, with every number source-tagged and a standing auditor re-multiplying the deal math.</h2>
-    <p class="lede measure">Each benefit below is a before → after, not a feature. The proof sits in the same card as the claim — and where the claim is evidence-grading, the card shows a real tag.</p>
-
-    <div class="cards" data-reveal-stagger>
-      <div class="card">
-        <span class="kicker">Consulting-grade, not slop</span>
-        <h3>From a number you quietly discount to one a client can trust.</h3>
-        <p>A raw prompt invents numbers and hallucinates competitors with no citable URL. aiCRO produces a positioning map, deal math, a phased roadmap, and a rebuilt site — structured, cited, and finished, not prose that embarrasses you in front of a client.</p>
-      </div>
-
-      <div class="card">
-        <span class="kicker">Ends in a finished site</span>
-        <h3>From a deck that describes what to do to a site you publish.</h3>
-        <p>A firm — and a prompt — stops at advice: a to-do list the owner ignores. aiCRO ends at a rebuilt site that ships ready to publish, with the reasoning beside every section. Not “rewrite your hero,” but here is your new hero.</p>
-      </div>
-
-      <div class="card">
-        <span class="kicker">Evidence-graded</span>
-        <h3>From an AI number you discount to a number that shows its work.</h3>
-        <p>Every figure ships tagged or it gets cut, and a standing arithmetic auditor re-multiplies every deal-math strip. A deal-math number ships as <span class="tag measured">$8,400&nbsp;<span class="lit">[measured]</span></span>, never a bare figure; every named company carries a citable URL.</p>
-      </div>
-
-      <div class="card">
-        <span class="kicker">Self-contained</span>
-        <h3>From “read the README on the server” to a folder you email.</h3>
-        <p>Zero server, zero CDN, zero webfonts, zero frameworks; system fonts only. The whole engagement opens from <code>file://</code>, makes zero network requests, survives zip → email → unzip, and nothing phones home.</p>
-      </div>
-
-      <div class="card">
-        <span class="kicker">Done-with-you</span>
-        <h3>From 40–80 hours of analysis to paste-ready copy — with your hand on the publish button.</h3>
-        <p>aiCRO is not an agency and refuses to become one. It removes the analysis, framework-sequencing, and assembly. What it deliberately leaves you is the publish button — because no operator wants an AI pushing live changes to a client’s site unsupervised. The last mile isn’t leftover work; it’s the control you’d never give up.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Exhibit 05 — HOW IT WORKS · --paper (art-direction §6.5) ─────────────── -->
-<!-- 4 phases, 1 human gate. The CSS .pipeline diagram is the one device. -->
-<section class="section" id="how" data-reveal>
-  <p class="exhibit-marker">
-    <span class="exno">Exhibit 05</span>
-    <span class="rule"></span>
-    <span class="kicker">The pipeline</span>
-  </p>
-  <div class="section-inner">
-    <h2 class="measure">Four phases, one human gate. Starting takes a URL.</h2>
-    <p class="lede measure">aiCRO is a four-phase pipeline, not a prompt you re-run hopefully. Agents read from disk, write to disk, and pass manifests — so the engagement is reproducible, and nothing inside a phase needs babysitting.</p>
-
-    <figure class="exhibit">
-      <figcaption><span class="exnum">Exhibit 05.1</span>The four-phase pipeline<span class="exnote">One operator gate sits between strategy and build — confirm the customer-group set and the defunding decision, then it runs to QA.</span></figcaption>
-      <div class="exbody">
-        <div class="pipeline">
-          <div class="pipe-step">
-            <span class="pipe-n">Phase 1</span>
-            <h3>Point it at a URL</h3>
-            <p>Intake reads the actual site, not a template. The engagement is per-site and per-segment from the first phase.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="pipe-n">Phase 2</span>
-            <h3>It researches and strategizes</h3>
-            <p>Strategy derives positioning, the customer groups, deal math, and a defunding line — exactly one Primary group, in writing.</p>
-          </div>
-          <span class="pipe-gate">Human gate</span>
-          <div class="pipe-step">
-            <span class="pipe-n">Phase 3</span>
-            <h3>It builds the engagement</h3>
-            <p>Build assembles the five deliverables — the rebuilt site inside a guided preview, the book, the plan, and a GTM kit per group.</p>
-          </div>
-          <div class="pipe-step">
-            <span class="pipe-n">Phase 4</span>
-            <h3>QA grades it, you ship</h3>
-            <p>A four-lens panel checks the work and surfaces its own residuals. You get a folder built backwards from “will a busy owner act on this in 20 minutes?”</p>
-          </div>
-        </div>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- ── Exhibit 06 — THE DELIVERABLE / FORMAT REVEAL · --paper (art-dir §6.6) ── -->
-<!-- The page's strongest section. The 5-artifact card grid is the one device.   -->
-<!-- 2nd verbatim "See a real engagement" CTA lives here (peak desire).          -->
-<section class="section" id="deliverables" data-reveal>
-  <p class="exhibit-marker">
-    <span class="exno">Exhibit 06</span>
-    <span class="rule"></span>
-    <span class="kicker">The deliverable</span>
-  </p>
-  <div class="section-inner">
-    <h2 class="measure">Hand a client a rebuilt website with the reasoning beside every section — not an audit they’ll ignore.</h2>
-    <p class="lede measure">Point aiCRO at a URL and it produces five self-contained artifacts per engagement, under one folder. The flagship is the website: the rebuilt site rendered inside a simulated browser, with a scroll-synced guidance sidebar that argues every decision and cites the analysis behind it.</p>
-
-    <div class="cards" data-reveal-stagger>
-      <a class="card" href="demo/open-me.html">
-        <span class="kicker">The cover</span>
-        <h3>The one-number diagnosis and a 20-minute path.</h3>
-        <p>One page: the one-number diagnosis, a 20-minute action path, and the deliverable map. The only file you have to tell the client about.</p>
-      </a>
-
-      <a class="card" href="demo/analysis/book/index.html">
-        <span class="kicker">The book</span>
-        <h3>A single-file consulting book that survives a conference table.</h3>
-        <p>Cover, numbered chapters, captioned exhibits, appendix, and glossary — print-quality, assembled into one file.</p>
-      </a>
-
-      <a class="card" href="demo/analysis/plan/index.html">
-        <span class="kicker">The plan</span>
-        <h3>An execution plan with an owner and a minute count per task.</h3>
-        <p>Phase −1 (access) through Phase 4 (demand gen). Every task has an owner, a minute count, a day, and a click-path. Persistent checkboxes.</p>
-      </a>
-
-      <a class="card card-flag" href="demo/analysis/website/preview.html">
-        <span class="kicker">The website — flagship</span>
-        <h3>The rebuilt site, shown inside a simulated browser.</h3>
-        <p>URL bar, tabs, device toggle — with a scroll-synced guidance sidebar explaining what each section does and why, citing the book. The raw site also ships standalone, ready to publish.</p>
-      </a>
-
-      <a class="card" href="demo/analysis/gtm/households.html">
-        <span class="kicker">GTM kits</span>
-        <h3>A paste-ready presentation for each funded customer group.</h3>
-        <p>Messaging matrix, web copy, marketing angles, LinkedIn posts, blog concepts, email sequences, a channel plan, and a 90-day calendar. Every asset has a copy button. In the demo, the defunding line funds exactly one — the Primary group — so the kit you open is the one the deal math says to build first.</p>
-      </a>
-    </div>
-
-    <div class="cta-row">
-      <a class="btn btn-primary" href="demo/analysis/website/preview.html">See a real engagement</a>
-      <a class="cta-text" href="demo/open-me.html">explore the full demo engagement</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================================
-  Exhibits 07–09 — objections, comparison, final CTA.
-  Copy quoted verbatim from process/research/aicro-positioning.md (§6 top 3,
-  §3 table, §12). Structure per landing-copy-frameworks.md §3 (sections 7–9).
-  Treatment per process/research/design/art-direction.md §6.7–§6.9 + §8.
-  One emphasis device per section: §07 the three .callout.why asides (with the
-  full live evidence-tag legend on objection #1, §8.2); §08 the comparison
-  .exhibit table; §09 the CTA itself on the dark slab. The third and final
-  verbatim "See a real engagement" lives in §09.
-============================================================================= -->
-
-<!-- ── Exhibit 07 — OBJECTIONS · --paper-2 (art-direction §6.7, positioning §6) ─ -->
-<!-- Three .callout.why asides are the one device; objection #1 renders the full
-     evidence-tag legend as live tokens so the reader SEES the discipline (§8.2). -->
-<section class="section warm" id="objections" data-reveal>
-  <p class="exhibit-marker">
-    <span class="exno">Exhibit 07</span>
-    <span class="rule"></span>
-    <span class="kicker">Straight answers</span>
-  </p>
-  <div class="section-inner measure">
-    <h2>The three things you’re right to ask first.</h2>
-    <p class="lede">No hedging, no “we recommend.” The straight answer to each, and the discipline shown rather than claimed — because the page should grade its own claims the way the engine grades a deliverable.</p>
-
-    <div class="callout why">
-      <span class="kicker">“This is just AI slop with a nice template.”</span>
-      <p>Open a real engagement and check the arithmetic yourself. Every number is source-tagged; every named company has a citable URL; a standing arithmetic auditor re-multiplies the deal math. And read the refusal list: no SWOT or PESTLE theater, no “this program is worth $200K” upside multiples, no unverifiable attributions. A template can’t refuse those.</p>
-      <div class="tag-legend">
-        <span class="tag measured"><span class="lit">[measured]</span></span>
-        <span class="tag benchmark"><span class="lit">[benchmark]</span></span>
-        <span class="tag estimate"><span class="lit">[estimate]</span></span>
-        <span class="tag verify"><span class="lit">[verify before publishing]</span></span>
-      </div>
-      <p>Every figure ships carrying one of these, or it gets cut. The fourth gates any flattering claim about the client until it’s confirmed.</p>
-    </div>
-
-    <div class="callout why">
-      <span class="kicker">“Will it actually work for my client / industry?”</span>
-      <p>The output reads <em>your</em> site, not a template — it’s per-site and per-segment. The demo engagement is a premium home-cleaning company: a rebuilt site shown inside a guided preview, five customer groups with deal math, with exactly one funded as Primary — and a paste-ready go-to-market kit for that Primary group, a consulting book, and a 90-day plan. It works because it analyzes the actual business, not a category average. Open it — the specificity is the proof.</p>
-    </div>
-
-    <div class="callout why">
-      <span class="kicker">“How much effort is this — will the client even act on it?”</span>
-      <p>Starting takes a URL. The output takes zero setup to consume — it opens from <code>file://</code>, no install, no server, no account. And the whole thing is built backwards from <em>will a busy owner act on this in 20 minutes?</em> — that’s the cover’s 20-minute path and the plan’s per-task minute counts and click-paths. aiCRO’s founding fact is that adoption, not analysis, is the constraint; the deliverables are shaped around it.</p>
-    </div>
-
-    <p class="small">Not for someone who wants a one-click report they’ll never open. Not done-for-you — aiCRO ends at paste-ready, you ship. And not for the hands-off skeptic who won’t open the sample: the strongest proof is a real engagement you can inspect, and if you won’t look, no testimonial will move you.</p>
-  </div>
-</section>
-
-<!-- ── Exhibit 08 — COMPARISON · --paper (art-direction §6.8, positioning §3) ─── -->
-<!-- An honest "best-for" table is the one device: each alternative gets a ✓ for
-     what it is genuinely better at. Not a rigged grid. -->
-<section class="section" id="compare" data-reveal>
-  <p class="exhibit-marker">
-    <span class="exno">Exhibit 08</span>
-    <span class="rule"></span>
-    <span class="kicker">Versus the alternatives</span>
-  </p>
-  <div class="section-inner">
-    <h2 class="measure">DIY can’t. A firm is slow and stops at a deck. A raw prompt ships slop. Skill packs are parts.</h2>
-    <p class="lede measure">Readers compare, and one-sided claims lose — so this says what each alternative is genuinely better at. aiCRO’s edge is narrow and specific: grade-able, shippable, done-with-you output in a day, not the month a bespoke engagement costs.</p>
-
-    <figure class="exhibit">
-      <figcaption><span class="exnum">Exhibit 08.1</span>An honest comparison<span class="exnote">A senior consultant brings judgment and accountability aiCRO doesn’t; a raw prompt is free and instant. Each column keeps the ✓ it earns.</span></figcaption>
-      <div class="exbody flush">
-        <table class="cmp">
-          <thead>
-            <tr>
-              <th scope="col">&nbsp;</th>
-              <th scope="col" class="col own">aiCRO</th>
-              <th scope="col" class="col">DIY (yourself)</th>
-              <th scope="col" class="col">Hire a firm</th>
-              <th scope="col" class="col">A generic prompt (ChatGPT)</th>
-              <th scope="col" class="col">Marketing-skill packs</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row" class="rowlabel">Complete, assembled engagement</th>
-              <td class="col own"><span class="yes">Yes</span></td>
-              <td class="col"><span class="no">No</span></td>
-              <td class="col"><span class="yes">Yes</span></td>
-              <td class="col"><span class="no">No</span></td>
-              <td class="col"><span class="no">No</span></td>
-            </tr>
-            <tr>
-              <th scope="row" class="rowlabel">Evidence-graded — every number shows its source</th>
-              <td class="col own"><span class="yes">Yes</span></td>
-              <td class="col"><span class="partial">Up to you</span></td>
-              <td class="col"><span class="partial">Sometimes</span></td>
-              <td class="col"><span class="no">Invents numbers</span></td>
-              <td class="col"><span class="partial">Per skill</span></td>
-            </tr>
-            <tr>
-              <th scope="row" class="rowlabel">Ends in a finished site you publish</th>
-              <td class="col own"><span class="yes">Yes</span></td>
-              <td class="col"><span class="no">No</span></td>
-              <td class="col"><span class="no">Stops at a deck</span></td>
-              <td class="col"><span class="no">Stops at advice</span></td>
-              <td class="col"><span class="no">No</span></td>
-            </tr>
-            <tr>
-              <th scope="row" class="rowlabel">Human judgment &amp; accountability</th>
-              <td class="col own"><span class="partial">You, on the last mile</span></td>
-              <td class="col"><span class="yes">Yours</span></td>
-              <td class="col"><span class="yes">Yes</span></td>
-              <td class="col"><span class="no">None</span></td>
-              <td class="col"><span class="no">None</span></td>
-            </tr>
-            <tr>
-              <th scope="row" class="rowlabel">Free &amp; instant</th>
-              <td class="col own"><span class="no">No</span></td>
-              <td class="col"><span class="partial">Free, not fast</span></td>
-              <td class="col"><span class="no">$10K–$50K, weeks</span></td>
-              <td class="col"><span class="yes">Yes</span></td>
-              <td class="col"><span class="partial">Cheap parts</span></td>
-            </tr>
-            <tr>
-              <th scope="row" class="rowlabel">Hours it takes you</th>
-              <td class="col own"><span class="yes">A day, not a month</span></td>
-              <td class="col"><span class="no">40–80 hours</span></td>
-              <td class="col"><span class="partial">Weeks of calendar</span></td>
-              <td class="col"><span class="partial">Fast, then re-work</span></td>
-              <td class="col"><span class="no">You assemble it</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </figure>
-
-    <h3 class="measure">Who each is best for</h3>
-    <p class="measure"><strong>DIY</strong> is best for the operator who has 80 spare hours and real framework fluency, and wants total control of every call. <strong>A firm</strong> is best when you need a named human’s judgment and accountability on the hook — that’s worth $10K–$50K and weeks, and it’s a thing aiCRO genuinely doesn’t give you. <strong>A generic prompt</strong> is best when you want a free, instant first draft and the stakes are low enough that invented numbers and a missing structure don’t matter. <strong>Skill packs</strong> are best when you’re already the consultant and just want sharper individual tools — a copywriting skill, a CRO skill — to sequence yourself.</p>
-    <p class="measure"><strong>aiCRO</strong> wins for one specific profile: the operator who needs to produce consulting-grade engagements <em>repeatably</em> without burning a month each — and who will act on the output rather than file it.</p>
-  </div>
-</section>
-
-<!-- ── Exhibit 09 — FINAL CTA · DARK SLAB (art-direction §6.9, positioning §12) ─ -->
-<!-- The CTA is the one device. Third and final verbatim "See a real engagement".
-     Risk reversal sits with the CTA; the install .path is the quiet next step. -->
-<section class="section slab" id="cta" data-reveal>
-  <p class="exhibit-marker">
-    <span class="exno">Exhibit 09</span>
-    <span class="rule"></span>
-    <span class="kicker">See it for yourself</span>
-  </p>
-  <div class="section-inner measure center">
-    <h2>A 14-month-old audit that sat undone becomes a 20-minute path a busy owner actually finishes.</h2>
-    <p class="lede">A self-contained folder you email, with every number showing its source. The most convincing thing about aiCRO isn’t a claim on this page; it’s the engagement you can open and check yourself.</p>
-
-    <div class="cta-row">
-      <a class="btn btn-primary" href="demo/analysis/website/preview.html">See a real engagement</a>
-      <a class="btn btn-ghost" href="https://github.com/ckluis/aiCRO">View on GitHub</a>
-    </div>
-    <p class="small">Open a real engagement and inspect it before you ever run your own — and nothing ships to a client until you say so.</p>
-
-    <p class="path">Point Claude Code at <span class="sep">→</span> process/workflows/RUN.md <span class="sep">·</span> then hand it a URL.</p>
-  </div>
-</section>
-
+</div></section>
 </main>
 
-<footer class="site-foot">
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <div class="foot-wordmark">aiCRO</div>
-      <p class="foot-tagline">The AI growth-consulting engine. Point it at a URL; get the deliverable a firm hands over — analysis, positioning, a rebuilt site inside a guided preview, and a go-to-market kit per funded customer group. Done-with-you, not done-for-you.</p>
-    </div>
-    <div class="foot-col">
-      <h4>Project</h4>
-      <ul>
-        <li><a href="https://github.com/ckluis/aiCRO">GitHub repo</a></li>
-        <li><a href="https://github.com/ckluis/aiCRO/blob/main/process/README.md">How it works</a></li>
-        <li><a href="https://github.com/ckluis/aiCRO/blob/main/process/workflows/RUN.md">Run an engagement</a></li>
-        <li><a href="https://ckluis.github.io/experiments/">ckluis / experiments ↗</a></li>
-      </ul>
-    </div>
-    <div class="foot-col">
-      <h4>See it</h4>
-      <ul>
-        <li><a href="demo/analysis/website/preview.html">The guided website preview</a></li>
-        <li><a href="demo/open-me.html">The full demo engagement</a></li>
-        <li><a href="https://github.com/ckluis/aiCRO/blob/main/LICENSE">License (MIT)</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="foot-meta">
-    <span>© 2026 · MIT licensed · built with aiCRO</span>
-    <span>Opens from <code>file://</code> · zero dependencies · zero network requests</span>
-  </div>
-</footer>
-
-<script src="assets/hero-data.js"></script>
-<script src="assets/app.js" defer></script>
+<footer class="band end"><div class="in">
+  <h2>See what you would get</h2>
+  <p class="lead">The example takes about five minutes to read.</p>
+  <div class="go"><a class="btn" href="demo/brief/brief.html">Read an example brief</a><a href="https://github.com/ckluis/aiCRO">See the code</a></div>
+  <p class="small fine">Free and open source under the <a href="https://github.com/ckluis/aiCRO/blob/main/LICENSE">MIT license</a>. Made by Chris Kluis, along with <a href="https://ckluis.github.io/experiments/">other experiments</a>. Once a customer group has proved itself, there is also a <a href="demo/open-me.html">much longer package</a> with a rebuilt website.</p>
+</div></footer>
+<script src="assets/landing.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,11 @@
 # Running the aiCRO pipeline
 
+> **Start with the brief, not here.** This is the longer package from version 1.
+> The customer brief in [`skills/brief/`](../../skills/brief/SKILL.md) now decides who to go after. Use
+> this pipeline only once outreach has shown that the chosen group is right. If
+> `companies/<slug>/brief.json` exists, the strategy phase takes its chosen
+> customer from there and writes a full sales kit for that group only.
+
 Each phase is a Workflow script invoked with `scriptPath` + `args`. The
 operator (you, in a Claude Code session with ultracode) runs them in order,
 reading one gate document between strategy and build. Scripts are

@@ -1,5 +1,11 @@
 # aiCRO
 
+> **Start with the brief, not here.** This is the longer package from version 1.
+> The customer brief in [`skills/brief/`](../skills/brief/SKILL.md) now decides who to go after. Use
+> this pipeline only once outreach has shown that the chosen group is right. If
+> `companies/<slug>/brief.json` exists, the strategy phase takes its chosen
+> customer from there and writes a full sales kit for that group only.
+
 Point aiCRO at a company's website and it produces a complete, evidence-graded
 growth consulting engagement — website analysis, positioning, ICP/sales
 strategy, and a full go-to-market kit per ICP — delivered as a self-contained

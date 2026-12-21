@@ -142,7 +142,7 @@ order. Each has one job; do not blur them.**
    *near CTAs and after benefit claims*. Logos / a metric / a one-line attributed
    quote. If no logos yet: use a hard self-evidence stat (e.g. "5 artifacts,
    one zip, zero dependencies") or the reference-engagement name
-   (`interstate-welding-2` per MEMORY). **Honesty gate:** no fabricated logos,
+   (the demo engagement). **Honesty gate:** no fabricated logos,
    no invented counts — DESIGN.md §4 bans "a leading regional player"; every
    named entity needs a citable URL (PIPELINE.md §2). If proof is thin, lead
    with *demonstrated* proof (the live sample engagement) over *claimed* proof.
@@ -255,7 +255,7 @@ operator VOC; confidence-label per PIPELINE.md §2 — don't invent objections):
 | # | Objection (what they're really thinking) | On-page response |
 |---|------------------------------------------|------------------|
 | 1 | **"This is just AI slop with a nice template."** (quality/credibility — the dominant objection) | Show, don't tell: the evidence-grading system (`[measured]`/`[benchmark]`/`[estimate]`/`[verify]` tags), the arithmetic-audited deal math, the refusal list ("no SWOT theater, no upside multiples, no unverifiable attributions"). Link to a full real engagement. This is the page's #1 job after the hero. |
-| 2 | **"Will it actually work for *my* client / industry?"** (situational fit) | The reference engagement (`interstate-welding-2`) + the per-ICP, per-site nature of the output (it reads YOUR site, not a template). Show the simulated browser rebuilt for a real specific business. |
+| 2 | **"Will it actually work for *my* client / industry?"** (situational fit) | The reference engagement (the demo) + the per-ICP, per-site nature of the output (it reads YOUR site, not a template). Show the simulated browser rebuilt for a real specific business. |
 | 3 | **"How much effort/setup is this — will the client even act on it?"** (implementation anxiety) | The 20-minute path; the done-with-you promise (paste-ready, publishable); zero-dependency `file://` delivery (no install, no server, no CDN). Lead with aiCRO's own founding insight: it was *built backwards from* "will a busy owner with 20 spare minutes act on this?" |
 
 Rules:
@@ -344,7 +344,7 @@ badges/`.tag` elements.
   discipline — don't ship a number on the landing page you couldn't tag.
 - If proof is genuinely thin at launch: lead with *demonstrated* proof (the full
   live sample engagement anyone can open and inspect) rather than *claimed*
-  proof. A reader who can open `interstate-welding-2` and check the arithmetic
+  proof. A reader who can open the demo and check the arithmetic
   themselves needs no testimonial.
 
 ---
