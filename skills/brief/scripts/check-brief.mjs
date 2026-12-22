@@ -2,9 +2,10 @@
 /**
  * Checks a brief before anyone acts on it.
  *
- *   node check-brief.mjs <folder> [--stage customer|full] [--json]
+ *   node check-brief.mjs <folder> [--stage customer|draft|full] [--json]
  *
  * --stage customer checks only the choice of customer. Run it before planning.
+ * --stage draft checks everything except whether someone else has tried to knock it down.
  * Exits 1 if anything must be fixed.
  */
 import { readFileSync } from 'node:fs';
@@ -12,6 +13,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CLOSE_CALL, CRITERIA, LEVELS, rank } from './score.mjs';
 import { plain } from './page-text.mjs';
+import { loadChallenge, review } from './challenge.mjs';
 
 export const LIMITS = { fixes: 5, targetsMin: 5, targetsMax: 10, messageWords: 120, messagesMin: 3, briefWords: 2500 };
 
@@ -38,7 +40,7 @@ export function readingLength(b) {
   return walk([b.company?.what, b.currentTarget, groups, b.decision, plan, b.fixes, b.backlog]);
 }
 
-export function check(b, stage = 'full') {
+export function check(b, stage = 'full', challenge = null) {
   const problems = [], notes = [];
   const bad = (where, msg) => problems.push({ where, msg });
   const need = (where, obj, keys) => keys.forEach((k) => {
@@ -113,8 +115,17 @@ export function check(b, stage = 'full') {
   });
   if (d.wouldChange?.length && !d.wouldChange.some((q) => q.to)) bad('decision', 'at least one question in "wouldChange" must name the group it would move to, in "to"');
 
-  if (stage === 'full') plan(b, r, { bad, need, cites, notes });
-  return { pass: problems.length === 0, stage, problems, notes, words: readingLength(b), rank: r };
+  if (stage !== 'customer') plan(b, r, { bad, need, cites, notes });
+  // The example's sources are invented, so there is nothing for a fact checker to open.
+  let challenged = null;
+  if (stage === 'full' && !b.fictional) {
+    challenged = review(b, challenge);
+    if (challenged.open.length) bad('fact check', `${challenged.open.length} item${challenged.open.length === 1 ? ' has' : 's have'} not been checked by someone who did not write the brief: ${challenged.open.slice(0, 6).map((x) => x.id).join(', ')}${challenged.open.length > 6 ? ' and more' : ''}`);
+    challenged.failed.forEach((f) => bad(f.id, `the fact checker says this is ${f.verdict}: ${f.why}`));
+    // An independent doubt about the choice outranks the count of customers.
+    if (challenged.doubtful && r.confidence === 'public') r.confidence = 'guess';
+  }
+  return { pass: problems.length === 0, stage, problems, notes, words: readingLength(b), rank: r, challenged };
 }
 
 /** Every fact in a message has to rest on confirmed evidence, for every person it goes to. */
@@ -238,11 +249,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const args = process.argv.slice(2);
   const dir = resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--stage') || '.');
   const stage = args.includes('--stage') ? args[args.indexOf('--stage') + 1] : 'full';
-  if (!['customer', 'full'].includes(stage)) { console.error('--stage must be customer or full'); process.exit(2); }
+  if (!['customer', 'draft', 'full'].includes(stage)) { console.error('--stage must be customer, draft or full'); process.exit(2); }
   let brief;
   try { brief = JSON.parse(readFileSync(join(dir, 'brief.json'), 'utf8')); }
   catch (e) { console.error(`Cannot read ${join(dir, 'brief.json')}: ${e.message}`); process.exit(2); }
-  const out = check(brief, stage);
+  const out = check(brief, stage, loadChallenge(dir));
   if (args.includes('--json')) console.log(JSON.stringify(out, null, 2));
   else {
     const r = out.rank;

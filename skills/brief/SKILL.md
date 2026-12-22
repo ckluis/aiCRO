@@ -77,16 +77,30 @@ Now go back to the site as the chosen customer. Follow the link from your first 
 
 List a problem only if this customer would meet it and it would stop them or make them doubt. Five at most, with the new wording written out. Put the rest in `backlog` with the reason they can wait. If nothing blocks this customer, list nothing.
 
-### 6. Check and build
+### 6. Have it checked by someone who did not write it
+
+```
+node "${CLAUDE_SKILL_DIR}/scripts/check-brief.mjs" companies/<slug> --stage draft
+```
+
+Fix the brief until this passes. Then start the `aicro:fact-checker` agent. You wrote the brief, so you will read it the way you meant it. The checker will not. Give it only the full path of the brief folder and the full path of `${CLAUDE_SKILL_DIR}/scripts`. Do not explain your choices, name your doubts or suggest what to look at.
+
+For each item that did not hold, change it to what the source does show, or cut it. If the checker missed something, add the evidence that settles it. If it doubts the pick, take the case against seriously: go back to step 3 if it names evidence you lacked. Otherwise leave the pick, and the brief will show the doubt.
+
+Then start a new fact checker. It is given only what changed. After two rounds, cut whatever still does not hold. Never write or edit `challenge.json` yourself.
+
+If you cannot start an agent here, build with `--unchecked` and tell the person that nobody checked it.
+
+### 7. Build
 
 ```
 node "${CLAUDE_SKILL_DIR}/scripts/check-brief.mjs" companies/<slug>
 node "${CLAUDE_SKILL_DIR}/scripts/build-brief.mjs" companies/<slug>
 ```
 
-Fix the brief until the check passes. Never edit the scripts or `brief.html`. Then read `brief.html` once as the owner, who is busy and has never heard of any marketing term. Rewrite whatever they would skip.
+Never edit the scripts or `brief.html`. Then read `brief.html` once as the owner, who is busy and has never heard of any marketing term. Rewrite whatever they would skip, and have the changed parts checked again.
 
-Finish by telling the person who to go after, what to do on day 1, and where the file is.
+Finish by telling the person who to go after, the case against it, what to do on day 1, and where the file is.
 
 ## After two weeks
 

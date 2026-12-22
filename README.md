@@ -57,6 +57,7 @@ The model gathers evidence and writes. Ordinary code decides what is allowed:
 - A script opens each public source and looks for the quoted words.
 - Tasks must fit the hours available. Fixes that matter to outreach must come before it.
 - Messages with blanks, stock phrases or facts without proof are rejected.
+- A second Claude, which did not write the brief, tries to knock down the choice and every claim. Whatever does not hold is fixed or cut, and the brief shows the case against its own choice.
 - A brief that does not pass is not built.
 
 ## After two weeks

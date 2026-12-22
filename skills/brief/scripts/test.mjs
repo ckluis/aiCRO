@@ -10,6 +10,7 @@ import { test } from 'node:test';
 import { capFor, rank } from './score.mjs';
 import { check } from './check-brief.mjs';
 import { next } from './recheck.mjs';
+import { items, record, review } from './challenge.mjs';
 import { plain, readPage, textOf } from './page-text.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -164,6 +165,48 @@ test('fixes are few, checkable, and done before outreach', () => {
   assert.equal(check(b).pass, true, 'no fixes is a valid answer');
 });
 test('the brief stays brief', () => rejects('Keep it to 2500', (b) => { b.plan.trigger = 'word '.repeat(2500); }));
+
+const real = () => { const b = fresh(); delete b.fictional; return b; };
+const allHold = (b, change = {}) => items(b).map(({ id }) => ({ id, verdict: 'holds', why: 'Seen.', ...(id === 'pick' ? { against: 'Hosts may pay better.' } : {}), ...change[id] }));
+const judged = (b, change) => record(b, null, allHold(b, change)).challenge;
+test('a real brief needs a fact check by someone else', () => {
+  const b = real();
+  assert.equal(check(b, 'draft').pass, true);
+  assert.ok(check(b).problems.some((p) => p.where === 'fact check'));
+  assert.deepEqual(check(b, 'full', judged(b)).problems, []);
+});
+test('whatever does not hold has to be fixed', () => {
+  const b = real();
+  const { problems } = check(b, 'full', judged(b, { 'message 2': { verdict: 'unsupported', why: 'Nobody said so.' } }));
+  assert.equal(problems.length, 1);
+  assert.ok(problems[0].msg.includes('Nobody said so.'));
+});
+test('changing the words or the evidence under them reopens the check', () => {
+  const b = real(), seen = judged(b);
+  b.plan.messages[0].text += ' Thank you.';
+  assert.deepEqual(review(b, seen).open.map((x) => x.id), ['message 1']);
+  const c = real();
+  c.evidence.find((e) => e.id === 'E10').says = 'Something else.';
+  const open = review(c, seen).open.map((x) => x.id);
+  assert.ok(open.includes('evidence E10') && open.includes('proof 2') && open.includes('message 2'));
+  assert.ok(!open.includes('message 1') && !open.includes('evidence E1'));
+});
+test('a doubtful pick is allowed, but never called sure', () => {
+  const b = real();
+  assert.equal(check(b, 'full', judged(b)).rank.confidence, 'public');
+  const doubt = check(b, 'full', judged(b, { pick: { verdict: 'doubtful' } }));
+  assert.equal(doubt.pass, true);
+  assert.equal(doubt.rank.confidence, 'guess');
+  assert.equal(check(b, 'full', judged(b, { pick: { verdict: 'wrong' } })).pass, false);
+});
+test('verdicts are complete and well formed', () => {
+  const b = real();
+  assert.ok(record(b, null, [{ id: 'evidence E99', verdict: 'holds', why: 'x' }]).problems.length);
+  assert.ok(record(b, null, [{ id: 'evidence E1', verdict: 'fine', why: 'x' }]).problems.length);
+  assert.ok(record(b, null, [{ id: 'evidence E1', verdict: 'holds' }]).problems.length);
+  assert.ok(record(b, null, [{ id: 'pick', verdict: 'holds', why: 'x' }]).problems.length, 'the case against is always written');
+  assert.ok(record(b, null, []).problems.length);
+});
 
 test('results lead to the next step', () => {
   const r = (contacted, conversations, won = 0, n) => ({ contacted, conversations, won, next: n });

@@ -1,4 +1,11 @@
-/** Fetch a public page and reduce it to comparable text. No dependencies. */
+/**
+ * Fetch a public page and reduce it to comparable text. No dependencies.
+ *
+ *   node page-text.mjs <web address>     prints the text of the page
+ */
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', ndash: '-', mdash: '-', hellip: '...' };
 
 export function plain(s) {
@@ -34,4 +41,10 @@ export async function readPage(url) {
   } catch (e) {
     return { ok: false, why: e.name === 'TimeoutError' ? 'timed out' : 'could not be reached' };
   }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const page = await readPage(process.argv[2]);
+  console.log(page.ok ? page.text : `Could not read it: ${page.why}`);
+  process.exitCode = page.ok ? 0 : 1;
 }

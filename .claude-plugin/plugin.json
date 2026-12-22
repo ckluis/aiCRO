@@ -1,7 +1,7 @@
 {
   "name": "aicro",
   "displayName": "aiCRO",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Pick the right customer for any company, plan how to win them, then fix only the parts of the website that get in the way.",
   "author": { "name": "Chris Kluis", "url": "https://github.com/ckluis" },
   "homepage": "https://github.com/ckluis/aiCRO",
