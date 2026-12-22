@@ -28,7 +28,8 @@ if (!result.pass) {
 const r = result.rank, p = b.plan, d = b.decision;
 const pick = r.groups.find((g) => g.id === d.pick);
 const name = (id) => b.groups.find((g) => g.id === id)?.name || id;
-const conf = d.override ? { label: 'Chosen by a person', note: `${d.override.by} overruled the ranking: ${d.override.why}` } : confidence(r);
+const conf = d.override ? { label: 'Chosen by a person', note: `${d.override.by} overruled the ranking: ${d.override.why}` }
+  : d.wanted ? { ...confidence(r), note: `The company asked for this kind of work. ${d.wanted.why}` } : confidence(r);
 const against = result.challenged?.pick?.against;
 const askFirst = p.tasks.some((t) => t.asks) && d.wouldChange.length;
 const font = readFileSync(join(here, '../assets/archivo.woff2')).toString('base64');

@@ -91,6 +91,19 @@ test('an overruled ranking is judged on the group that was picked', () => {
   assert.ok(r.gap < 0 && r.closeCall);
   assert.equal(r.confidence, 'guess', 'one agent is not two');
 });
+test('what the company asked for can lead, but only on its own words', () => {
+  const b = fresh();
+  b.decision.pick = 'hosts'; b.decision.wouldChange.forEach((q) => { q.to = 'agents'; });
+  b.plan.rule.thenGroup = 'households';
+  b.decision.wanted = { evidence: ['E2'], why: 'Renata wants more rentals.' };
+  assert.ok(check(b).problems.some((p) => p.msg.includes('confirmed company record')));
+  b.evidence.push({ id: 'R9', level: 'record', says: 'Renata wants more rentals.', source: 'Renata', check: 'confirmed' });
+  b.decision.wanted.evidence = ['R9'];
+  assert.deepEqual(check(b).problems, []);
+  assert.equal(rank(b).chosen.id, 'hosts');
+  b.decision.override = { by: 'Renata', why: 'x' };
+  assert.ok(check(b).problems.some((p) => p.msg.includes('has both')));
+});
 test('a group that may be next is never written off', () => {
   rejects('cannot also be the next group', (b) => { b.decision.notChasing[0].group = 'hosts'; b.decision.wouldChange.forEach((q) => { delete q.to; }); });
   rejects('cannot be on the "notChasing" list', (b) => { b.decision.wouldChange[0].to = 'onetime'; }, 'customer');
@@ -190,6 +203,11 @@ test('changing the words or the evidence under them reopens the check', () => {
   const open = review(c, seen).open.map((x) => x.id);
   assert.ok(open.includes('evidence E10') && open.includes('proof 2') && open.includes('message 2'));
   assert.ok(!open.includes('message 1') && !open.includes('evidence E1'));
+});
+test('the case against the pick is redone when the targets change', () => {
+  const b = real(), seen = judged(b);
+  b.plan.targets.pop();
+  assert.ok(review(b, seen).open.some((x) => x.id === 'pick'));
 });
 test('a doubtful pick is allowed, but never called sure', () => {
   const b = real();

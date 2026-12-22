@@ -43,7 +43,8 @@
     "pick": "hosts",                      // must be the highest score
     "why": "Two sentences at most",
     "confirmedBy": null,                  // a name, once someone at the company agrees
-    "override": { "by": "", "why": "" },  // only if a person overrules the ranking
+    "override": { "by": "", "why": "" },  // only if a person saw the ranking and chose another group
+    "wanted": { "evidence": ["R1"], "why": "" },  // instead of override: the pick is not on top, but a record shows the company asked for this work
     "notChasing": [{ "group": "", "why": "" }],  // only with evidence against them. [] is fine
     "wouldChange": [{ "ask": "", "flips": "", "to": "group id" }]  // "to" on at least one
   },

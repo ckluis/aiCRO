@@ -33,7 +33,7 @@ export function items(b) {
   (p.targets || []).forEach((t, i) => add(`target ${i + 1}`, 'Does it exist, does it fit the chosen group, and is the reason true?', { name: t.name, why: t.why, first: t.first, source: t.source }));
   (p.messages || []).forEach((m, i) => add(`message ${i + 1}`, 'Is every statement and promise true, for every person it goes to?', { to: m.to, channel: m.channel, subject: m.subject, text: m.text }, facts((m.claims || []).flatMap((c) => c.evidence || []))));
   (b.fixes || []).forEach((f, i) => add(`fix ${i + 1}`, 'Is this on the page now, and is the new wording true?', { page: f.page, seen: f.seen, why: f.why, after: f.after }));
-  add('pick', 'What is the strongest honest case that this is the wrong group?', { pick: d.pick, why: d.why, override: d.override || undefined, ranking: r.groups.map((g) => ({ id: g.id, name: g.name, score: g.score })), confidence: r.confidence }, facts([...new Set(compared.flatMap((g) => Object.values(g.scores || {}).flatMap((s) => s.evidence || [])))]));
+  add('pick', 'What is the strongest honest case that this is the wrong group?', { pick: d.pick, why: d.why, override: d.override || undefined, wanted: d.wanted || undefined, targets: (p.targets || []).map((t) => t.name), ranking: r.groups.map((g) => ({ id: g.id, name: g.name, score: g.score })), confidence: r.confidence }, facts([...new Set(compared.flatMap((g) => Object.values(g.scores || {}).flatMap((s) => s.evidence || [])))]));
   return out.map((x) => ({ ...x, mark: mark([x.claim, x.evidence]) }));
 }
 

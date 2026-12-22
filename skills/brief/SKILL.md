@@ -65,6 +65,8 @@ node "${CLAUDE_SKILL_DIR}/scripts/check-brief.mjs" companies/<slug> --stage cust
 
 It limits each score to what the evidence supports, works out the ranking, and tells you how sure to be. Fix what it reports by finding better evidence or lowering the score. Do not adjust scores to get the winner you expected. If the company says a group pays poorly, score its `worth` 0 or 1 citing that record, and the script will rank it below the rest.
 
+If the owner has said what kind of work they want and that group is not on top, you may still pick it. Cite their words in `wanted`. Use `override` only when a person has seen this ranking and chosen differently. Never put a decision in someone's name that they did not make.
+
 Then tell the person, in a few lines: who you picked, who came second, how sure you are, and the one question that could change the answer. If nobody has said whether this group pays, that is the question, and finding out goes in the plan before any outreach. If they are there and disagree, use what they know. If nobody answers, carry on. The brief will say how sure it is.
 
 ### 4. Plan how to win them

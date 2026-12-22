@@ -30,7 +30,7 @@ A script has already confirmed that the quoted words are on the page. That is no
 - **Read each message as the person receiving it.** Take every sentence, including the ones the brief did not list as facts. For each name it goes to, would they say "that is not true" or "we never did that"? Also check promises, papers and prices the company may not have.
 - **Look at the live page for each fix.** Is the problem there today? Is the new wording something the company can stand behind?
 - **Allow honest guesses.** Something marked as a guess, or a score of 0 or 1 that says it lacks proof, holds.
-- **Company records are the owner's word.** You cannot check them. Judge only whether the brief claims more than the record says.
+- **Company records are the owner's word.** You cannot check them. Judge only whether the brief claims more than the record says. A wish is not a decision: if the brief says someone chose, agreed or overruled, the record has to show it.
 
 Do not fail an item over style, or because you would have written it differently. A false alarm costs the writer time and teaches them to ignore you.
 

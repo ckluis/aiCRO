@@ -59,9 +59,10 @@ export function rank(brief) {
   }).sort((a, b) => a.poor - b.poor || b.points - a.points);
 
   if (!groups.length) return { groups, winner: null };
-  // When a person overrules the ranking, how sure we are is about their choice, not the top score.
+  // When a person overrules the ranking, or the company asked for this work, how sure we are is about their choice, not the top score.
   const winner = groups[0];
-  const first = (brief.decision?.override?.by && groups.find((g) => g.id === brief.decision.pick)) || winner;
+  const d = brief.decision || {};
+  const first = ((d.override?.by || d.wanted?.evidence?.length) && groups.find((g) => g.id === d.pick)) || winner;
   const others = groups.filter((g) => g !== first);
   const rivals = others.some((g) => !g.poor) ? others.filter((g) => !g.poor) : others;
   const second = rivals[0];

@@ -98,7 +98,13 @@ export function check(b, stage = 'full', challenge = null) {
   if (d.pick && !groups.some((g) => g.id === d.pick)) bad('decision', `"${d.pick}" is not one of the groups`);
   else if (d.pick && r.winner) {
     const top = r.groups.filter((g) => g.points === r.winner.points).map((g) => g.id);
-    if (!top.includes(d.pick) && !(d.override?.by && d.override?.why)) bad('decision', `picks "${d.pick}", but "${r.winner.id}" scores highest. Pick that group, or record who overruled it and why in "override"`);
+    if (!top.includes(d.pick) && !(d.override?.by && d.override?.why) && !d.wanted) bad('decision', `picks "${d.pick}", but "${r.winner.id}" scores highest. Pick that group, record who overruled it and why in "override", or cite what the company asked for in "wanted"`);
+  }
+  if (d.wanted) {
+    need('decision', d.wanted, ['evidence', 'why']);
+    cites('decision', d.wanted.evidence);
+    if (d.override) bad('decision', 'has both "override" and "wanted". Use "override" only if a person saw the ranking and chose differently');
+    if (!(d.wanted.evidence || []).some((id) => b.evidence?.find((e) => e.id === id && e.level === 'record' && e.check === 'confirmed'))) bad('decision', '"wanted" must cite a confirmed company record of what they asked for');
   }
   for (const n of d.notChasing || []) {
     if (!groups.some((g) => g.id === n.group)) bad('decision', `"notChasing" names "${n.group}", which is not one of the groups`);
