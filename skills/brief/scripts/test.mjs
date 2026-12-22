@@ -28,10 +28,14 @@ const rejects = (text, change, stage) => {
 test('the example passes', () => assert.deepEqual(check(fresh()).problems, []));
 
 test('evidence limits the score', () => {
-  const e = (level, c = 'confirmed') => [{ level, check: c }];
+  const e = (level, c = 'confirmed', kind = 'host') => [{ level, check: c, kind }];
   assert.equal(capFor('buys', []), 1);
   assert.equal(capFor('buys', e('guess')), 1);
-  assert.equal(capFor('buys', e('market')), 2);
+  assert.equal(capFor('need', e('market')), 2);
+  assert.equal(capFor('buys', e('market')), 1, 'what a company says is not a sale');
+  assert.equal(capFor('buys', e('together')), 1, 'a partnership is not a sale');
+  assert.equal(capFor('buys', e('asking')), 1, 'asking is not buying');
+  assert.equal(capFor('buys', e('bought', 'confirmed', null)), 1, 'an unknown kind of customer proves nothing about a group');
   assert.equal(capFor('buys', e('bought')), 3);
   assert.equal(capFor('buys', e('bought', 'unconfirmed')), 1);
   assert.equal(capFor('worth', e('bought')), 2, 'only company records prove worth');
@@ -52,9 +56,11 @@ test('company records can change the answer', () => {
   assert.equal(rank(b).confidence, 'records');
   assert.equal(rank(fresh()).confidence, 'public');
 });
-test('one source is not enough to be sure', () => {
+test('one customer is not enough to be sure, however many pages repeat it', () => {
   const b = fresh();
-  group(b, 'households').scores.buys.evidence = ['E1', 'E10']; // same page twice
+  const [e1, e7] = ['E1', 'E7'].map((id) => b.evidence.find((e) => e.id === id));
+  assert.notEqual(e1.source, e7.source);
+  e7.customer = e1.customer.toUpperCase();
   assert.equal(rank(b).confidence, 'guess');
 });
 test('a tie is a close call', () => {
@@ -62,6 +68,57 @@ test('a tie is a close call', () => {
   group(b, 'hosts').scores = structuredClone(group(b, 'households').scores);
   assert.equal(rank(b).closeCall, true);
 });
+
+test('a group the company says pays poorly cannot win or come next', () => {
+  const b = fresh();
+  b.evidence.push({ id: 'R9', level: 'record', says: 'Households lose money.', source: 'The owner', check: 'confirmed' });
+  group(b, 'households').scores.worth = { score: 1, why: 'The owner says so.', evidence: ['R9'] };
+  assert.equal(rank(b).winner.id, 'hosts');
+  assert.ok(rank(b).groups.at(-1).poor);
+  assert.notEqual(rank(b).runnerUp.id, 'households');
+  b.decision.pick = 'hosts'; b.decision.wouldChange.forEach((q) => { q.to = 'agents'; });
+  b.plan.rule.thenGroup = 'households';
+  assert.ok(check(b).problems.some((p) => p.msg.includes('pays poorly')));
+  b.evidence.at(-1).check = 'unconfirmed';
+  assert.equal(rank(b).groups.some((g) => g.poor), false, 'only a confirmed record settles it');
+});
+test('an overruled ranking is judged on the group that was picked', () => {
+  const b = fresh(); b.decision.pick = 'agents'; b.decision.override = { by: 'Renata', why: 'Two agents have signed.' };
+  const r = rank(b);
+  assert.equal(r.chosen.id, 'agents');
+  assert.equal(r.runnerUp.id, 'households');
+  assert.ok(r.gap < 0 && r.closeCall);
+  assert.equal(r.confidence, 'guess', 'one agent is not two');
+});
+test('a group that may be next is never written off', () => {
+  rejects('cannot also be the next group', (b) => { b.decision.notChasing[0].group = 'hosts'; b.decision.wouldChange.forEach((q) => { delete q.to; }); });
+  rejects('cannot be on the "notChasing" list', (b) => { b.decision.wouldChange[0].to = 'onetime'; }, 'customer');
+  rejects('at least one question', (b) => { b.decision.wouldChange.forEach((q) => { delete q.to; }); }, 'customer');
+  const b = fresh(); b.decision.notChasing = [];
+  assert.equal(check(b).pass, true, 'nobody to stop chasing is a valid answer');
+});
+test('someone finds out whether the group pays before outreach', () => {
+  const ask = (b) => b.plan.tasks.find((t) => t.asks);
+  rejects('whether this group pays', (b) => { delete ask(b).asks; });
+  rejects('whether this group pays', (b) => { ask(b).day = 9; });
+});
+test('facts in messages need proof, for everyone who gets them', () => {
+  const say = (text, claims = [], to) => (b) => { Object.assign(b.plan.messages[0], { text, claims }, to && { to }); };
+  const flown = { words: 'We worked on your house', about: 'them' };
+  rejects('not in "claims"', say('We built a stair last year.'));
+  rejects('not in "claims"', say('I can send insurance details.'));
+  rejects('no confirmed evidence', say('We built a stair.', [{ words: 'We built a stair', evidence: [] }]));
+  rejects('not in its text', say('Hello.', [{ words: 'We built a stair', evidence: ['E1'] }]));
+  rejects('shared history', say('We worked on your house.', [{ words: flown.words, evidence: ['E1'] }]));
+  rejects('none of its evidence is about them', say('We worked on your house.', [{ ...flown, evidence: ['E1'] }]));
+  rejects('not one of the targets', say('Hello.', [], ['Nobody']));
+  const b = fresh(); b.evidence[0].customer = 'Jordan M.';
+  say('We worked on your house.', [{ ...flown, evidence: ['E1'] }], ['Jordan M., Trinity Park'])(b);
+  assert.deepEqual(check(b).problems, []);
+});
+test('business outreach is mostly to strangers', () => rejects('goodwill, not demand', (b) => {
+  b.plan.route = 'accounts'; b.plan.targets.slice(0, 6).forEach((t) => { t.known = true; });
+}));
 
 test('customer stage does not need a plan', () => {
   const b = fresh(); delete b.plan; delete b.fixes;

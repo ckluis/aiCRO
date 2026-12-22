@@ -10,13 +10,20 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CRITERIA, LEVELS, rank } from './score.mjs';
+import { CLOSE_CALL, CRITERIA, LEVELS, rank } from './score.mjs';
+import { plain } from './page-text.mjs';
 
 export const LIMITS = { fixes: 5, targetsMin: 5, targetsMax: 10, messageWords: 120, messagesMin: 3, briefWords: 2500 };
 
 const STEPS = ['find', 'understand', 'trust', 'price', 'contact', 'buy'];
 const STOCK = /\b(hope this (email )?finds you well|just (checking in|following up|circling back)|touch(ing)? base|synerg\w*|leverag(e|ing)|game.?chang\w*|cutting.?edge|best.?in.?class|world.?class|revolutioni[sz]\w*|unlock\w*|supercharge\w*|seamless\w*|elevate your)\b/i;
 const PLACEHOLDER = /\[(?!First name\]|Your name\])[^\]]{1,60}\]|\{\{.*?\}\}|\b(lorem ipsum|TBD|TODO|XX+)\b/i;
+
+// Sentences that tell the reader something about the past, or promise paperwork, need proof behind them.
+const PAST = /\b(we|we've|we’ve|i|i've|i’ve|our \w+)\b[^.?!]*\b(made|built|designed|installed|delivered|flew|flown|fitted|helped|worked|supplied|completed)\b/i;
+const PAPERS = /\b(insur\w+|licen[sc]\w+|certifi\w+|guarantee\w*|warrant\w+|references)\b|\bsince (19|20)\d\d\b/i;
+const SHARED = /\b(you|your|together)\b/i;
+const sentences = (s) => String(s || '').split(/(?<=[.?!])\s+|\n+/).filter(Boolean);
 
 const words = (s) => (String(s || '').match(/\S+/g) || []).length;
 const isWeb = (u) => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
@@ -26,7 +33,8 @@ export function readingLength(b) {
   const walk = (v) => typeof v === 'string' ? (isWeb(v) ? 0 : words(v))
     : v && typeof v === 'object' ? Object.values(v).reduce((n, x) => n + walk(x), 0) : 0;
   const groups = (b.groups || []).map((g) => [g.name, g.who]);
-  return walk([b.company?.what, b.currentTarget, groups, b.decision, b.plan, b.fixes, b.backlog]);
+  const plan = { ...b.plan, messages: (b.plan?.messages || []).map(({ claims, to, ...m }) => m) };
+  return walk([b.company?.what, b.currentTarget, groups, b.decision, plan, b.fixes, b.backlog]);
 }
 
 export function check(b, stage = 'full') {
@@ -50,10 +58,12 @@ export function check(b, stage = 'full') {
     ids.add(e.id);
     if (e.level && !LEVELS[e.level]) bad(at, `level "${e.level}" is not one of ${Object.keys(LEVELS).join(', ')}`);
     if (e.check && !['confirmed', 'unconfirmed', 'wrong'].includes(e.check)) bad(at, 'check must be confirmed, unconfirmed or wrong');
-    if (['bought', 'asking', 'market'].includes(e.level)) {
+    if (['bought', 'together', 'asking', 'market'].includes(e.level)) {
       if (!isWeb(e.source)) bad(at, 'public evidence needs a web address as its source');
       if (!e.quote) bad(at, 'public evidence needs the exact words from the page in "quote"');
     }
+    if (['bought', 'together', 'asking'].includes(e.level) && !e.customer) bad(at, 'say who it was in "customer", spelled the same way each time');
+    if (e.level === 'bought' && !e.kind) notes.push(`${e.id} does not say what kind of customer it was ("kind"), so it cannot show that a group buys.`);
     if (e.check === 'unconfirmed') notes.push(`${e.id} has not been confirmed, so it counts as a guess.`);
   }
   const cites = (where, list) => (list || []).forEach((id) => { if (!ids.has(id)) bad(where, `cites ${id}, which is not in the evidence list`); });
@@ -80,7 +90,8 @@ export function check(b, stage = 'full') {
     if (p.asked > p.cap) bad(`group ${g.id}`, `"${p.id}" is scored ${p.asked}, but its evidence supports ${p.cap} at most`);
   }
   const d = b.decision || {};
-  need('decision', d, ['pick', 'why', 'notChasing', 'wouldChange']);
+  need('decision', d, ['pick', 'why', 'wouldChange']);
+  if (!Array.isArray(d.notChasing)) bad('decision', '"notChasing" is missing. Use an empty list if there is no evidence against any group');
   if (d.pick && !groups.some((g) => g.id === d.pick)) bad('decision', `"${d.pick}" is not one of the groups`);
   else if (d.pick && r.winner) {
     const top = r.groups.filter((g) => g.points === r.winner.points).map((g) => g.id);
@@ -91,10 +102,41 @@ export function check(b, stage = 'full') {
     if (n.group === d.pick) bad('decision', 'the chosen group is also on the "notChasing" list');
     if (!n.why) bad('decision', `no reason for not chasing "${n.group}"`);
   }
-  (d.wouldChange || []).forEach((q, i) => need(`decision question ${i + 1}`, q, ['ask', 'flips']));
+  const stopped = new Set((d.notChasing || []).map((n) => n.group));
+  (d.wouldChange || []).forEach((q, i) => {
+    const at = `decision question ${i + 1}`;
+    need(at, q, ['ask', 'flips']);
+    if (!q.to) return;
+    if (!groups.some((g) => g.id === q.to) || q.to === d.pick) bad(at, '"to" must name a different group from the list');
+    else if (stopped.has(q.to)) bad(at, `could make "${q.to}" the answer, so "${q.to}" cannot be on the "notChasing" list`);
+  });
+  if (d.wouldChange?.length && !d.wouldChange.some((q) => q.to)) bad('decision', 'at least one question in "wouldChange" must name the group it would move to, in "to"');
 
   if (stage === 'full') plan(b, r, { bad, need, cites, notes });
   return { pass: problems.length === 0, stage, problems, notes, words: readingLength(b), rank: r };
+}
+
+/** Every fact in a message has to rest on confirmed evidence, for every person it goes to. */
+function backed(m, at, { bad, cites, byId }) {
+  const text = plain(m.text);
+  const claims = (m.claims || []).map((c) => ({ ...c, at: plain(c.words || '') }));
+  for (const c of claims) {
+    if (!c.at || !text.includes(c.at)) { bad(at, `lists a claim that is not in its text: "${c.words}"`); continue; }
+    cites(at, c.evidence);
+    const solid = (c.evidence || []).map((id) => byId.get(id)).filter((e) => e && e.check === 'confirmed' && e.level !== 'guess');
+    if (!solid.length) bad(at, `says "${c.words}" with no confirmed evidence. Prove it or cut it`);
+    else if (c.about === 'them') for (const to of m.to || []) {
+      const who = plain(to).split(/[\s,(]+/)[0];
+      if (!solid.some((e) => plain(`${e.customer || ''} ${e.says} ${e.source}`).includes(who))) bad(at, `says "${c.words}" to ${to}, but none of its evidence is about them. Prove it or send them a different message`);
+    }
+  }
+  for (const s of sentences(m.text)) {
+    const past = PAST.test(s);
+    if (!past && !PAPERS.test(s)) continue;
+    const line = plain(s), mine = claims.filter((c) => c.at && (line.includes(c.at) || c.at.includes(line)));
+    if (!mine.length) bad(at, `states a fact that is not in "claims": "${s}"`);
+    else if (past && SHARED.test(s) && !mine.some((c) => c.about === 'them')) bad(at, `talks about shared history: "${s}" Mark that claim "about": "them", with evidence for each person`);
+  }
 }
 
 function plan(b, r, { bad, need, cites, notes }) {
@@ -117,6 +159,8 @@ function plan(b, r, { bad, need, cites, notes }) {
     need(`target ${i + 1}`, t, ['name', 'source', 'why', 'first']);
     if (t.source && !isWeb(t.source)) bad(`target ${i + 1}`, `"${t.name}" needs a web address that shows it exists`);
   });
+  const known = targets.filter((t) => t.known).length;
+  if (p.route === 'accounts' && known * 2 > targets.length) bad('targets', `${known} of ${targets.length} already know the company, so replies would show goodwill, not demand. At least half must be new`);
   if (new Set(targets.map((t) => String(t.name).toLowerCase())).size !== targets.length) bad('targets', 'the same name appears twice');
   const yes = targets.filter((t) => t.firstYes).length;
   if (targets.length && yes !== 1) bad('targets', `mark exactly one as "firstYes" (found ${yes})`);
@@ -125,7 +169,10 @@ function plan(b, r, { bad, need, cites, notes }) {
   if (messages.length < LIMITS.messagesMin) bad('messages', `write at least ${LIMITS.messagesMin}`);
   messages.forEach((m, i) => {
     const at = `message ${i + 1}`;
-    need(at, m, ['day', 'channel', 'text']);
+    need(at, m, ['day', 'channel', 'text', 'to']);
+    for (const to of m.to || []) if (!targets.some((t) => t.name === to)) bad(at, `is addressed to "${to}", which is not one of the targets`);
+    if (!Array.isArray(m.claims)) bad(at, '"claims" is missing. List each fact it states, or use an empty list');
+    backed(m, at, { bad, cites, byId });
     if (words(m.text) > LIMITS.messageWords) bad(at, `is ${words(m.text)} words. Keep it to ${LIMITS.messageWords}`);
     const all = `${m.subject || ''} ${m.text || ''}`;
     const hole = all.match(PLACEHOLDER);
@@ -140,6 +187,9 @@ function plan(b, r, { bad, need, cites, notes }) {
     need(`task ${i + 1}`, t, ['day', 'what', 'owner', 'minutes', 'done']);
     if (!(t.day >= 1 && t.day <= 14)) bad(`task ${i + 1}`, 'must fall on day 1 to 14');
   });
+  const provenWorth = r.chosen?.parts.find((x) => x.id === 'worth').evidence.some((e) => e.level === 'record' && e.check === 'confirmed');
+  const outreachDays = tasks.filter((t) => t.outreach).map((t) => t.day);
+  if (!provenWorth && !tasks.some((t) => t.asks && t.day <= Math.min(...outreachDays))) bad('tasks', 'nobody at the company has said whether this group pays. Add a task with "asks": true to find out before outreach starts');
   const minutes = tasks.reduce((n, t) => n + (Number(t.minutes) || 0), 0);
   const room = (Number(p.hoursPerWeek) || 0) * 120;
   if (minutes > room) bad('tasks', `add up to ${minutes} minutes, but two weeks at ${p.hoursPerWeek} hours a week is ${room}`);
@@ -148,7 +198,9 @@ function plan(b, r, { bad, need, cites, notes }) {
   need('rule', rule, ['tries', 'goodSign', 'ifQuiet', 'thenGroup']);
   if (rule.thenGroup) {
     if (rule.thenGroup === b.decision?.pick || !(b.groups || []).some((g) => g.id === rule.thenGroup)) bad('rule', '"thenGroup" must name a different group from the list');
-    else if (r.closeCall && r.runnerUp && ![r.runnerUp.id, r.winner.id].includes(rule.thenGroup)) bad('rule', `this was a close call, so "thenGroup" should be the runner-up, "${r.runnerUp.id}"`);
+    else if ((b.decision?.notChasing || []).some((n) => n.group === rule.thenGroup)) bad('rule', `"${rule.thenGroup}" is on the "notChasing" list, so it cannot also be the next group`);
+    else if (r.groups.find((g) => g.id === rule.thenGroup).poor && !r.runnerUp?.poor) bad('rule', `the company says "${rule.thenGroup}" pays poorly, so it cannot be the next group`);
+    else if (r.closeCall && r.runnerUp && r.runnerUp.score - r.groups.find((g) => g.id === rule.thenGroup).score >= CLOSE_CALL) bad('rule', `this was a close call, so "thenGroup" should be the runner-up, "${r.runnerUp.id}"`);
   }
 
   /* fixes: only what stands between this customer and a sale */
@@ -190,6 +242,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const r = out.rank;
     r.groups.forEach((g) => console.log(`${String(g.score).padStart(3)}  ${g.name}`));
     if (r.winner) console.log(`\nConfidence: ${r.confidence}. Lead: ${r.gap} points.${r.closeCall ? ' Close call.' : ''}`);
+    r.groups.filter((g) => g.poor).forEach((g) => console.log(`note  The company says "${g.id}" pays poorly, so it ranks below the others.`));
     out.notes.forEach((n) => console.log(`note  ${n}`));
     out.problems.forEach((p) => console.log(`FIX   ${p.where}: ${p.msg}`));
     console.log(out.pass ? `\nPASS  ${out.words} words` : `\nFAIL  ${out.problems.length} to fix`);

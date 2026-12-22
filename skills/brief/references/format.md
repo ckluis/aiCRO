@@ -19,7 +19,9 @@
 
   "evidence": [{
     "id": "E1",
-    "level": "record | bought | asking | market | guess",
+    "level": "record | bought | together | asking | market | guess",
+    "customer": "Who it was. Needed for bought, together and asking. Same spelling each time",
+    "kind": "What the page says they are, such as boat owner. Leave out if it does not say",
     "says": "What it shows, in one or two sentences",
     "source": "https://…",                // records: name the file or person instead
     "quote": "The exact words on the page. Use ... for words you leave out",
@@ -42,8 +44,8 @@
     "why": "Two sentences at most",
     "confirmedBy": null,                  // a name, once someone at the company agrees
     "override": { "by": "", "why": "" },  // only if a person overrules the ranking
-    "notChasing": [{ "group": "", "why": "" }],
-    "wouldChange": [{ "ask": "", "flips": "" }]
+    "notChasing": [{ "group": "", "why": "" }],  // only with evidence against them. [] is fine
+    "wouldChange": [{ "ask": "", "flips": "", "to": "group id" }]  // "to" on at least one
   },
 
   "plan": {
@@ -55,21 +57,28 @@
     "proofGaps": [""],
     "route": "accounts | partners | places",
     "targets": [{                         // 5 to 10, exactly one with firstYes
-      "name": "", "source": "https://…", "why": "", "first": "First step", "firstYes": true
+      "name": "", "source": "https://…", "why": "", "first": "First step", "firstYes": true,
+      "known": true                       // they already know the company. Half at most for accounts
     }],
     "messages": [{                        // at least 3, 120 words each at most
-      "day": 4, "channel": "Email", "subject": "", "text": ""
+      "day": 4, "channel": "Email", "subject": "", "text": "",
+      "to": ["Names from targets"],
+      "claims": [{                        // every fact in the text. [] if there are none
+        "words": "exact words from the text", "evidence": ["E2"],
+        "about": "them"                   // if it is about the reader. Needs evidence for each name in "to"
+      }]
     }],                                   // the only blanks allowed: [First name], [Your name]
     "hoursPerWeek": 3,
     "tasks": [{                           // days 1 to 14
       "day": 1, "what": "", "owner": "", "minutes": 20, "done": "How you can tell",
       "fix": 1,                           // the number of the fix this task does, if any
-      "outreach": true                    // on tasks that contact people
+      "outreach": true,                   // on tasks that contact people
+      "asks": true                        // finds out if this group pays. Needed unless a record says so
     }],
     "rule": {
       "tries": 10, "goodSign": 3,         // conversations out of that many contacts
       "ifQuiet": "What to change in the message, as a full sentence",
-      "thenGroup": "households"           // the runner-up, if it was a close call
+      "thenGroup": "households"           // the runner-up, if it was a close call. Never one from notChasing
     }
   },
 

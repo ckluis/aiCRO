@@ -15,16 +15,16 @@
     "evidence": ["E5", "E1"]
   },
   "evidence": [
-    { "id": "E1", "level": "bought", "says": "Households on a repeating plan wrote about 180 of the 312 reviews on the site, more than any other group.", "source": "https://marigoldhome.co/reviews", "quote": "Same two people every time. They know where everything goes, they know my dog.", "check": "confirmed" },
-    { "id": "E2", "level": "bought", "says": "Hosts of short-term rentals wrote about 40 reviews, and theirs is the highest average rating.", "source": "https://marigoldhome.co/reviews", "quote": "We run two Airbnbs near Duke and turnovers were our nightmare.", "check": "confirmed" },
-    { "id": "E3", "level": "bought", "says": "Real estate agents and movers wrote about 60 reviews. At least one agent uses Marigold for every tight closing.", "source": "https://marigoldhome.co/reviews", "quote": "I list 30-plus homes a year and Marigold is the only crew I'll put on a tight close.", "check": "confirmed" },
+    { "id": "E1", "level": "bought", "customer": "Repeat households (about 180 reviews)", "kind": "household on a repeating plan", "says": "Households on a repeating plan wrote about 180 of the 312 reviews on the site, more than any other group.", "source": "https://marigoldhome.co/reviews", "quote": "Same two people every time. They know where everything goes, they know my dog.", "check": "confirmed" },
+    { "id": "E2", "level": "bought", "customer": "Two-rental host near Duke", "kind": "short-term rental host", "says": "Hosts of short-term rentals wrote about 40 reviews, and theirs is the highest average rating.", "source": "https://marigoldhome.co/reviews", "quote": "We run two Airbnbs near Duke and turnovers were our nightmare.", "check": "confirmed" },
+    { "id": "E3", "level": "bought", "customer": "Agent with 30 listings a year", "kind": "real estate agent", "says": "Real estate agents and movers wrote about 60 reviews. At least one agent uses Marigold for every tight closing.", "source": "https://marigoldhome.co/reviews", "quote": "I list 30-plus homes a year and Marigold is the only crew I'll put on a tight close.", "check": "confirmed" },
     { "id": "E4", "level": "market", "says": "The home page shows $149 a visit for a plan every two weeks. Over 26 visits that is $3,874 a year.", "source": "https://marigoldhome.co", "quote": "$149 every 2 weeks", "check": "confirmed" },
     { "id": "E5", "level": "market", "says": "The site opens with a discount on a single clean, and the code has expired.", "source": "https://marigoldhome.co", "quote": "$25 off your first clean with SPARKLE25", "check": "confirmed" },
-    { "id": "E6", "level": "asking", "says": "Neighbors ask each other for a cleaner who sends the same person. The thread drew 34 replies.", "source": "https://trinitypark.example/forum/cleaners", "quote": "Does anyone have a cleaner who sends the same person every time?", "check": "confirmed" },
-    { "id": "E7", "level": "bought", "says": "Outside Marigold's own site, regular households also dominate its public reviews.", "source": "https://localreviews.example/marigold-home-cleaning", "quote": "Every other Thursday for two years now.", "check": "confirmed" },
-    { "id": "E8", "level": "asking", "says": "Rental hosts post about cleaners who cancel on the day guests change over.", "source": "https://durhamhosts.example/turnovers", "quote": "Cleaner cancelled two hours before check-in. Who do you all use?", "check": "confirmed" },
+    { "id": "E6", "level": "asking", "customer": "Trinity Park neighbors", "says": "Neighbors ask each other for a cleaner who sends the same person. The thread drew 34 replies.", "source": "https://trinitypark.example/forum/cleaners", "quote": "Does anyone have a cleaner who sends the same person every time?", "check": "confirmed" },
+    { "id": "E7", "level": "bought", "customer": "Every-other-Thursday reviewer", "kind": "household on a repeating plan", "says": "Outside Marigold's own site, regular households also dominate its public reviews.", "source": "https://localreviews.example/marigold-home-cleaning", "quote": "Every other Thursday for two years now.", "check": "confirmed" },
+    { "id": "E8", "level": "asking", "customer": "Durham hosts group", "says": "Rental hosts post about cleaners who cancel on the day guests change over.", "source": "https://durhamhosts.example/turnovers", "quote": "Cleaner cancelled two hours before check-in. Who do you all use?", "check": "confirmed" },
     { "id": "E9", "level": "market", "says": "The site mentions employed, background-checked and insured cleaners once, in the footer.", "source": "https://marigoldhome.co", "quote": "All cleaners are W-2 employees, background-checked and insured.", "check": "confirmed" },
-    { "id": "E10", "level": "bought", "says": "A customer confirms that the free re-clean happens in practice.", "source": "https://marigoldhome.co/reviews", "quote": "I flagged it that night and they were back the next morning to fix it, no charge", "check": "confirmed" }
+    { "id": "E10", "level": "bought", "customer": "Next-morning re-clean reviewer", "says": "A customer confirms that the free re-clean happens in practice.", "source": "https://marigoldhome.co/reviews", "quote": "I flagged it that night and they were back the next morning to fix it, no charge", "check": "confirmed" }
   ],
   "groups": [
     {
@@ -92,8 +92,8 @@
       { "group": "renovation", "why": "No proof that they come back, and no easy way to find them." }
     ],
     "wouldChange": [
-      { "ask": "What do you keep from a household visit after wages and travel, and from a rental turnover?", "flips": "If hosts pay clearly better per hour, they become the first choice." },
-      { "ask": "Which kinds of customer made your last 20 inquiries, and which did you lose?", "flips": "If hosts are asking and leaving without a price, they are easier to win than they look from outside." },
+      { "ask": "What do you keep from a household visit after wages and travel, and from a rental turnover?", "flips": "If hosts pay clearly better per hour, they become the first choice.", "to": "hosts" },
+      { "ask": "Which kinds of customer made your last 20 inquiries, and which did you lose?", "flips": "If hosts are asking and leaving without a price, they are easier to win than they look from outside.", "to": "hosts" },
       { "ask": "Do you have room for more regular homes on the days people want?", "flips": "If the regular days are full, chasing households only builds a waiting list." }
     ]
   },
@@ -122,9 +122,9 @@
       { "name": "Bea W., agent in Chapel Hill", "source": "https://marigoldhome.co/reviews", "why": "Trusts Marigold with her closings.", "first": "Make the same offer once Carolyn has tried it." }
     ],
     "messages": [
-      { "day": 4, "channel": "Text to a current customer", "text": "Hi [First name], it's Renata from Marigold. We have room for two more homes near you on your cleaning day. Is there a neighbor who would like the same two people you have? If you introduce us, your next visit is free once they start." },
-      { "day": 7, "channel": "For them to forward", "text": "This is who cleans our house. It's the same two people every time, every two weeks. It's $149 for a place our size and they come back free if they miss something. Renata runs it and has two openings on our street's day. Want me to introduce you?" },
-      { "day": 11, "channel": "Text to a current customer", "text": "Hi [First name], one of the two openings near you is taken. I'll offer the other one more widely on Friday, so I wanted to check with you first. If nobody comes to mind, no problem at all. See you at your next clean." }
+      { "day": 4, "channel": "Text to a current customer", "to": ["Jordan M., Trinity Park", "Rachel H., Watts-Hillandale", "Aisha and Nate, Hope Valley", "Priya A., Southpoint", "Marcus C., Old North Durham"], "claims": [{ "words": "the same two people you have", "evidence": ["E1"] }], "text": "Hi [First name], it's Renata from Marigold. We have room for two more homes near you on your cleaning day. Is there a neighbor who would like the same two people you have? If you introduce us, your next visit is free once they start." },
+      { "day": 7, "channel": "For them to forward", "to": ["Jordan M., Trinity Park", "Rachel H., Watts-Hillandale", "Aisha and Nate, Hope Valley", "Priya A., Southpoint", "Marcus C., Old North Durham"], "claims": [{ "words": "the same two people every time", "evidence": ["E1"] }, { "words": "$149 for a place our size", "evidence": ["E4"] }, { "words": "they come back free if they miss something", "evidence": ["E10"] }], "text": "This is who cleans our house. It's the same two people every time, every two weeks. It's $149 for a place our size and they come back free if they miss something. Renata runs it and has two openings on our street's day. Want me to introduce you?" },
+      { "day": 11, "channel": "Text to a current customer", "to": ["Jordan M., Trinity Park", "Rachel H., Watts-Hillandale", "Aisha and Nate, Hope Valley", "Priya A., Southpoint", "Marcus C., Old North Durham"], "claims": [], "text": "Hi [First name], one of the two openings near you is taken. I'll offer the other one more widely on Friday, so I wanted to check with you first. If nobody comes to mind, no problem at all. See you at your next clean." }
     ],
     "hoursPerWeek": 3,
     "tasks": [
@@ -132,6 +132,7 @@
       { "day": 1, "what": "Put the three plan prices on the pricing page", "owner": "Renata", "minutes": 30, "done": "$149 shows on the pricing page", "fix": 2 },
       { "day": 2, "what": "Change the headline and the line under it", "owner": "Renata", "minutes": 25, "done": "The new headline is live", "fix": 3 },
       { "day": 3, "what": "List open slots by neighborhood and day", "owner": "Renata", "minutes": 40, "done": "Two real openings per area are written down" },
+      { "day": 3, "what": "Work out what is left from one household visit and one rental turnover after wages and travel", "owner": "Renata", "minutes": 30, "done": "Two numbers are written down side by side", "asks": true },
       { "day": 4, "what": "Text the five customers on the list", "owner": "Renata", "minutes": 30, "done": "Five texts sent", "outreach": true },
       { "day": 5, "what": "Reply once in the Trinity Park thread", "owner": "Renata", "minutes": 20, "done": "The reply is posted under her own name", "outreach": true },
       { "day": 8, "what": "Contact the parents' group, preschool and two agents", "owner": "Renata", "minutes": 60, "done": "Four messages sent", "outreach": true },

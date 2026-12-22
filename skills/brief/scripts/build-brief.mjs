@@ -26,6 +26,7 @@ const r = result.rank, p = b.plan, d = b.decision;
 const pick = r.groups.find((g) => g.id === d.pick);
 const name = (id) => b.groups.find((g) => g.id === id)?.name || id;
 const conf = d.override ? { label: 'Chosen by a person', note: `${d.override.by} overruled the ranking: ${d.override.why}` } : confidence(r);
+const askFirst = p.tasks.some((t) => t.asks) && d.wouldChange.length;
 const font = readFileSync(join(here, '../assets/archivo.woff2')).toString('base64');
 const date = new Date(`${b.company.date}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -78,7 +79,7 @@ label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}input[type=che
     <p>${esc(b.company.name)}, ${esc(date)}</p>
     <h1>Go after ${esc(pick.name.charAt(0).toLowerCase() === pick.name.charAt(0) || /^[A-Z]{2}/.test(pick.name) ? pick.name : pick.name.charAt(0).toLowerCase() + pick.name.slice(1))}</h1>
     <p>${esc(d.why)}</p>
-    <p class="sure"><b>${esc(conf.label)}.</b> ${esc(conf.note)}</p>
+    <p class="sure"><b>${esc(conf.label)}.</b> ${esc(conf.note)}${askFirst ? ` <b>Ask before you contact anyone:</b> ${esc(d.wouldChange[0].ask)}` : ''}</p>
   </div>
   ${shortlist(b, r)}
 </div></header>
@@ -91,7 +92,7 @@ label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}input[type=che
       <h3>How the groups compare</h3>
       ${bars(r)}
       <h3>How sure this is</h3>
-      <p>${esc(conf.label)}.${r.closeCall && r.runnerUp ? ` It was a close call: ${esc(r.runnerUp.name.charAt(0).toLowerCase() + r.runnerUp.name.slice(1))} came ${r.gap} point${r.gap === 1 ? '' : 's'} behind.` : ''}${d.confirmedBy ? ` Confirmed by ${esc(d.confirmedBy)}.` : ''}</p>
+      <p>${esc(conf.label)}.${r.closeCall && r.runnerUp ? ` It was a close call: ${esc(r.runnerUp.name.charAt(0).toLowerCase() + r.runnerUp.name.slice(1))} ${r.gap ? `came ${Math.abs(r.gap)} point${Math.abs(r.gap) === 1 ? '' : 's'} ${r.gap > 0 ? 'behind' : 'ahead'}` : 'came level'}.` : ''}${d.confirmedBy ? ` Confirmed by ${esc(d.confirmedBy)}.` : ''}</p>
     </div>
     <div>
       <h3>Why ${esc(pick.name.charAt(0).toLowerCase() + pick.name.slice(1))}</h3>
@@ -99,7 +100,7 @@ label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}input[type=che
     </div>
   </div>
   <div class="two">
-    <div><h3>Who to stop chasing</h3><ul class="why">${d.notChasing.map((n) => `<li><b>${esc(name(n.group))}</b>${esc(n.why)}</li>`).join('')}</ul></div>
+    ${d.notChasing.length ? `<div><h3>Who to stop chasing</h3><ul class="why">${d.notChasing.map((n) => `<li><b>${esc(name(n.group))}</b>${esc(n.why)}</li>`).join('')}</ul></div>` : ''}
     <div><h3>What could change this answer</h3><ul class="why">${d.wouldChange.map((q) => `<li><b>${esc(q.ask)}</b>${esc(q.flips)}</li>`).join('')}</ul></div>
   </div>
 </div></section>
