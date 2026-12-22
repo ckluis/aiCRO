@@ -1,4 +1,11 @@
-/** Fetch a public page and reduce it to comparable text. No dependencies. */
+/**
+ * Fetch a public page and reduce it to comparable text. No dependencies.
+ *
+ *   node page-text.mjs <web address>     prints the text of the page
+ */
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', ndash: '-', mdash: '-', hellip: '...' };
 
 export function plain(s) {
@@ -22,9 +29,17 @@ export function textOf(html) {
   return plain(body);
 }
 
-const PRIVATE = /^(localhost|.*\.local|.*\.internal|0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i;
+const PRIVATE = /^(localhost$|.*\.localhost$|.*\.local$|.*\.internal$|0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i;
 
+/** A busy connection drops requests, so a page that could not be reached gets a second try. */
 export async function readPage(url) {
+  const page = await open(url);
+  if (page.ok || !page.lost) return page;
+  await new Promise((r) => setTimeout(r, 1500));
+  return open(url);
+}
+
+async function open(url) {
   const u = new URL(url);
   if (!/^https?:$/.test(u.protocol) || PRIVATE.test(u.hostname)) return { ok: false, why: 'not a public web address' };
   try {
@@ -32,6 +47,12 @@ export async function readPage(url) {
     if (!res.ok) return { ok: false, why: `the site answered ${res.status}` };
     return { ok: true, text: textOf(await res.text()) };
   } catch (e) {
-    return { ok: false, why: e.name === 'TimeoutError' ? 'timed out' : 'could not be reached' };
+    return { ok: false, lost: true, why: e.name === 'TimeoutError' ? 'timed out' : 'could not be reached' };
   }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const page = await readPage(process.argv[2]);
+  console.log(page.ok ? page.text : `Could not read it: ${page.why}`);
+  process.exitCode = page.ok ? 0 : 1;
 }

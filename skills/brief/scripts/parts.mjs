@@ -48,7 +48,7 @@ export function shortlist(brief, r) {
 }
 
 export function bars(r) {
-  return `<ol class="bars">${r.groups.map((g, i) => `<li${i ? '' : ' class="top"'}><span>${esc(g.name)}</span><span class="num">${g.score}</span><i style="--w:${g.score}%"></i></li>`).join('')}</ol>`;
+  return `<ol class="bars">${r.groups.map((g) => `<li${g === r.chosen ? ' class="top"' : ''}><span>${esc(g.name)}${g.poor ? ' <span class="soft small">The company says these pay poorly</span>' : ''}</span><span class="num">${g.score}</span><i style="--w:${g.score}%"></i></li>`).join('')}</ol>`;
 }
 
 export const confidence = (r) => CONFIDENCE[r.confidence];

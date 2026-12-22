@@ -3,6 +3,7 @@
  * Turns a checked brief.json into one file anyone can open, print or email.
  *
  *   node build-brief.mjs <folder>        writes <folder>/brief.html
+ *   node build-brief.mjs <folder> --unchecked   if no fact checker could run. The page says so.
  *
  * Refuses to build a brief that does not pass check-brief.mjs.
  */
@@ -10,13 +11,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check } from './check-brief.mjs';
+import { loadChallenge } from './challenge.mjs';
 import { LEVELS } from './score.mjs';
 import { TOKENS, bars, confidence, esc, shortlist } from './parts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dir = resolve(process.argv[2] || '.');
+const args = process.argv.slice(2), unchecked = args.includes('--unchecked');
+const dir = resolve(args.find((a) => !a.startsWith('--')) || '.');
 const b = JSON.parse(readFileSync(join(dir, 'brief.json'), 'utf8'));
-const result = check(b);
+const result = check(b, unchecked ? 'draft' : 'full', loadChallenge(dir));
 if (!result.pass) {
   console.error(`Not built. ${result.problems.length} to fix first:`);
   result.problems.forEach((p) => console.error(`  ${p.where}: ${p.msg}`));
@@ -25,7 +28,10 @@ if (!result.pass) {
 const r = result.rank, p = b.plan, d = b.decision;
 const pick = r.groups.find((g) => g.id === d.pick);
 const name = (id) => b.groups.find((g) => g.id === id)?.name || id;
-const conf = d.override ? { label: 'Chosen by a person', note: `${d.override.by} overruled the ranking: ${d.override.why}` } : confidence(r);
+const conf = d.override ? { label: 'Chosen by a person', note: `${d.override.by} overruled the ranking: ${d.override.why}` }
+  : d.wanted ? { ...confidence(r), note: `The company asked for this kind of work. ${d.wanted.why}` } : confidence(r);
+const against = result.challenged?.pick?.against;
+const askFirst = p.tasks.some((t) => t.asks) && d.wouldChange.length;
 const font = readFileSync(join(here, '../assets/archivo.woff2')).toString('base64');
 const date = new Date(`${b.company.date}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -78,7 +84,7 @@ label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}input[type=che
     <p>${esc(b.company.name)}, ${esc(date)}</p>
     <h1>Go after ${esc(pick.name.charAt(0).toLowerCase() === pick.name.charAt(0) || /^[A-Z]{2}/.test(pick.name) ? pick.name : pick.name.charAt(0).toLowerCase() + pick.name.slice(1))}</h1>
     <p>${esc(d.why)}</p>
-    <p class="sure"><b>${esc(conf.label)}.</b> ${esc(conf.note)}</p>
+    <p class="sure"><b>${esc(conf.label)}.</b> ${esc(conf.note)}${askFirst ? ` <b>Ask before you contact anyone:</b> ${esc(d.wouldChange[0].ask)}` : ''}${unchecked ? ' <b>Nobody has checked this independently.</b> Check each fact before you send a message.' : ''}</p>
   </div>
   ${shortlist(b, r)}
 </div></header>
@@ -91,7 +97,9 @@ label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}input[type=che
       <h3>How the groups compare</h3>
       ${bars(r)}
       <h3>How sure this is</h3>
-      <p>${esc(conf.label)}.${r.closeCall && r.runnerUp ? ` It was a close call: ${esc(r.runnerUp.name.charAt(0).toLowerCase() + r.runnerUp.name.slice(1))} came ${r.gap} point${r.gap === 1 ? '' : 's'} behind.` : ''}${d.confirmedBy ? ` Confirmed by ${esc(d.confirmedBy)}.` : ''}</p>
+      <p>${esc(conf.label)}.${r.closeCall && r.runnerUp ? ` It was a close call: ${esc(r.runnerUp.name.charAt(0).toLowerCase() + r.runnerUp.name.slice(1))} ${r.gap ? `came ${Math.abs(r.gap)} point${Math.abs(r.gap) === 1 ? '' : 's'} ${r.gap > 0 ? 'behind' : 'ahead'}` : 'came level'}.` : ''}${d.confirmedBy ? ` Confirmed by ${esc(d.confirmedBy)}.` : ''}</p>
+      ${against ? `<h3>The case against</h3>
+      <p>${esc(against)}</p>` : ''}
     </div>
     <div>
       <h3>Why ${esc(pick.name.charAt(0).toLowerCase() + pick.name.slice(1))}</h3>
@@ -99,7 +107,7 @@ label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}input[type=che
     </div>
   </div>
   <div class="two">
-    <div><h3>Who to stop chasing</h3><ul class="why">${d.notChasing.map((n) => `<li><b>${esc(name(n.group))}</b>${esc(n.why)}</li>`).join('')}</ul></div>
+    ${d.notChasing.length ? `<div><h3>Who to stop chasing</h3><ul class="why">${d.notChasing.map((n) => `<li><b>${esc(name(n.group))}</b>${esc(n.why)}</li>`).join('')}</ul></div>` : ''}
     <div><h3>What could change this answer</h3><ul class="why">${d.wouldChange.map((q) => `<li><b>${esc(q.ask)}</b>${esc(q.flips)}</li>`).join('')}</ul></div>
   </div>
 </div></section>

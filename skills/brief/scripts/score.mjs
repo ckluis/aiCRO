@@ -14,6 +14,7 @@ export const CRITERIA = [
 export const LEVELS = {
   record: { cap: 3, label: 'Company record', means: 'jobs, invoices, quotes or lost deals from the company itself' },
   bought: { cap: 3, label: 'Seen buying', means: 'a review, case study, portfolio piece or named customer' },
+  together: { cap: 2, label: 'Worked together', means: 'a partnership, demo, pilot or trial with no sign of payment' },
   asking: { cap: 3, label: 'Seen asking', means: 'a job post, tender, forum question or inquiry' },
   market: { cap: 2, label: 'Market fact', means: 'a published price, directory, competitor page or benchmark' },
   guess:  { cap: 1, label: 'Guess', means: 'reasoning with nothing to point at' },
@@ -25,6 +26,8 @@ export const CLOSE_CALL = 8; // points out of 100
 /** Unchecked evidence is worth no more than a guess; evidence found to be wrong is worth nothing. */
 export function capFor(criterion, evidence) {
   let cap = 1;
+  // Only a purchase shows that a group buys, and only if the page says what kind of customer it was.
+  if (criterion === 'buys') evidence = evidence.filter((e) => e.level === 'record' || (e.level === 'bought' && e.kind));
   for (const e of evidence) {
     if (e.check === 'wrong') continue;
     let c = e.check === 'confirmed' ? LEVELS[e.level]?.cap ?? 1 : 1;
@@ -48,15 +51,25 @@ export function rank(brief) {
       return { ...c, asked, cap, score: Math.max(0, Math.min(asked, cap)), why: s.why || '', evidence };
     });
     const points = parts.reduce((n, p) => n + p.score * p.weight, 0);
-    return { id: g.id, name: g.name, who: g.who, parts, points, score: pct(points, MAX_POINTS) };
-  }).sort((a, b) => b.points - a.points);
+    // Public pages show who bought, never who paid well. When the company says a group pays
+    // poorly, that settles it: the group cannot win, however many reviews it wrote.
+    const worth = parts.find((p) => p.id === 'worth');
+    const poor = worth.score <= 1 && worth.evidence.some((e) => e.level === 'record' && e.check === 'confirmed');
+    return { id: g.id, name: g.name, who: g.who, parts, points, poor, score: pct(points, MAX_POINTS) };
+  }).sort((a, b) => a.poor - b.poor || b.points - a.points);
 
-  const [first, second] = groups;
-  if (!first) return { groups, winner: null };
+  if (!groups.length) return { groups, winner: null };
+  // When a person overrules the ranking, or the company asked for this work, how sure we are is about their choice, not the top score.
+  const winner = groups[0];
+  const d = brief.decision || {};
+  const first = ((d.override?.by || d.wanted?.evidence?.length) && groups.find((g) => g.id === d.pick)) || winner;
+  const others = groups.filter((g) => g !== first);
+  const rivals = others.some((g) => !g.poor) ? others.filter((g) => !g.poor) : others;
+  const second = rivals[0];
 
   // Does the answer survive if any one question is ignored?
   const flips = CRITERIA.filter((c) => {
-    const without = groups
+    const without = [first, ...rivals]
       .map((g) => ({ id: g.id, points: g.points - g.parts.find((p) => p.id === c.id).score * c.weight }))
       .sort((a, b) => b.points - a.points);
     const firstNow = without.find((g) => g.id === first.id).points;
@@ -66,17 +79,18 @@ export function rank(brief) {
   const gap = second ? first.score - second.score : 100;
   const part = (id) => first.parts.find((p) => p.id === id);
   const cited = (id, levels) => part(id).evidence.filter((e) => e.check === 'confirmed' && levels.includes(e.level));
-  const sources = new Set(cited('buys', ['bought', 'asking', 'record']).map((e) => e.source));
+  // Count customers, not pages: one review copied to three sites is still one customer.
+  const customers = new Set(cited('buys', ['bought']).filter((e) => e.kind && e.customer).map((e) => e.customer.trim().toLowerCase()));
 
   let confidence = 'guess';
   if (cited('buys', ['record']).length && cited('worth', ['record']).length) confidence = 'records';
-  else if (sources.size >= 2) confidence = 'public';
+  else if (customers.size >= 2) confidence = 'public';
 
-  return { groups, winner: first, runnerUp: second || null, gap, flips, closeCall: gap < CLOSE_CALL || flips.length > 0, confidence };
+  return { groups, winner, chosen: first, runnerUp: second || null, gap, flips, closeCall: gap < CLOSE_CALL || flips.length > 0, confidence };
 }
 
 export const CONFIDENCE = {
   records: { label: 'Backed by company records', note: 'The company’s own sales show this group buys and is worth it.' },
-  public:  { label: 'Backed by public evidence', note: 'At least two public sources show this group buying. What they are worth is still an estimate.' },
+  public:  { label: 'Backed by public evidence', note: 'At least two different customers from this group were seen buying. What they are worth is still an estimate.' },
   guess:   { label: 'A guess to test', note: 'Too little proof that this group buys. The two-week plan is the test.' },
 };

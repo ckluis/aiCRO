@@ -42,7 +42,7 @@ Every brief says how sure it is:
 | It says | It means |
 | --- | --- |
 | A guess to test | Too little proof that this group buys. The two-week plan is the test |
-| Backed by public evidence | At least two public sources show this group buying |
+| Backed by public evidence | At least two different customers from this group were seen buying |
 | Backed by company records | The company's own sales show that this group buys and is worth it |
 
 It also lists the questions that could change the answer. If you get answers later, run it again and add them.
@@ -52,9 +52,12 @@ It also lists the questions that could change the answer. If you get answers lat
 The model gathers evidence and writes. Ordinary code decides what is allowed:
 
 - A score without proof cannot go above 1 out of 3. Only company records can show that a group is worth the most.
+- A partnership or demo does not count as a sale, and one review copied to three sites counts once.
+- If the company says a group pays poorly, that group cannot win, however many reviews it wrote.
 - A script opens each public source and looks for the quoted words.
 - Tasks must fit the hours available. Fixes that matter to outreach must come before it.
-- Messages with blanks or stock phrases are rejected.
+- Messages with blanks, stock phrases or facts without proof are rejected.
+- A second Claude, which did not write the brief, tries to knock down the choice and every claim. Whatever does not hold is fixed or cut, and the brief shows the case against its own choice.
 - A brief that does not pass is not built.
 
 ## After two weeks
