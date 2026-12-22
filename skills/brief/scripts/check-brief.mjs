@@ -22,6 +22,7 @@ const PLACEHOLDER = /\[(?!First name\]|Your name\])[^\]]{1,60}\]|\{\{.*?\}\}|\b(
 // Sentences that tell the reader something about the past, or promise paperwork, need proof behind them.
 const PAST = /\b(we|we've|we’ve|i|i've|i’ve|our \w+)\b[^.?!]*\b(made|built|designed|installed|delivered|flew|flown|fitted|helped|worked|supplied|completed)\b/i;
 const PAPERS = /\b(insur\w+|licen[sc]\w+|certifi\w+|guarantee\w*|warrant\w+|references)\b|\bsince (19|20)\d\d\b/i;
+const PROMISE = /\bwithin (\w+ ){1,3}(hours?|days?)\b|\b(same|next)[- ]day\b|\bguarantee\w*/i;
 const SHARED = /\b(you|your|together)\b/i;
 const sentences = (s) => String(s || '').split(/(?<=[.?!])\s+|\n+/).filter(Boolean);
 
@@ -215,6 +216,11 @@ function plan(b, r, { bad, need, cites, notes }) {
     if (f.harm && !['stops', 'doubt'].includes(f.harm)) bad(at, 'harm must be "stops" or "doubt"');
     if (f.page && !isWeb(f.page)) bad(at, 'page must be a web address');
     if (f.done && (!isWeb(f.done.url) || !(f.done.has || f.done.hasNot))) bad(at, '"done" needs a url and the words the page must have ("has") or must not have ("hasNot")');
+    const promise = String(f.after || '').match(PROMISE);
+    if (promise) {
+      cites(at, f.evidence);
+      if (!(f.evidence || []).some((id) => byId.get(id)?.check === 'confirmed' && byId.get(id).level !== 'guess')) bad(at, `promises "${promise[0]}" on the company's behalf. Cite where the company says so in "evidence", or cut it`);
+    }
     if (f.beforeOutreach) {
       const t = tasks.find((x) => x.fix === i + 1);
       if (!t) bad(at, 'must be done before outreach, but no task does it. Add "fix": ' + (i + 1) + ' to one');

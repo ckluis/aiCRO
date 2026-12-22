@@ -89,6 +89,7 @@
     "seen": "What is there now, quoted", "why": "What it does to this customer",
     "after": "The exact new wording",
     "minutes": 20, "beforeOutreach": true,
+    "evidence": ["E2"],                   // only if the new wording makes a promise, such as a reply time
     "done": { "url": "https://…", "has": "words that must be there", "hasNot": "words that must be gone" }
   }],
   "backlog": [{ "what": "", "why": "Why it can wait" }]

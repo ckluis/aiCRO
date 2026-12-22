@@ -89,7 +89,7 @@ Ask two questions about each problem. Would this customer meet it between your f
 
 An easy fix is not a reason to list it. A missing case study can matter more than ten typing errors. Something embarrassing on the page your message links to does matter, because it is the first thing they see.
 
-Quote what is there now. Write exactly what to put instead. Do not write claims the company has not proved.
+Quote what is there now. Write exactly what to put instead. Do not write claims the company has not proved, or promise a reply time or guarantee it has not made on its live site.
 
 ## Writing
 

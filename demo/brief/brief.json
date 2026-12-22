@@ -158,7 +158,7 @@
       "after": "The same two people clean your home every time. Employed, background-checked and insured. If we miss something, we come back free.", "done": { "url": "https://marigoldhome.co", "has": "The same two people clean your home every time" } },
     { "page": "https://marigoldhome.co/book", "step": "buy", "harm": "stops", "beforeOutreach": false, "minutes": 120,
       "seen": "See your price & book", "why": "The button opens a contact form, and a reply takes one to two days.",
-      "after": "Let people choose a plan and a first date on the page. Until that works, label the button \"Ask for a start date\" and reply the same day.", "done": { "url": "https://marigoldhome.co/book", "has": "Choose your first date" } }
+      "after": "Let people choose a plan and a first date on the page. Until that works, label the button \"Ask for a start date\".", "done": { "url": "https://marigoldhome.co/book", "has": "Choose your first date" } }
   ],
   "backlog": [
     { "what": "Six services shown at equal size", "why": "Untidy, but a household that was recommended goes straight to the price." },

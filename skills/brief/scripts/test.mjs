@@ -116,6 +116,11 @@ test('facts in messages need proof, for everyone who gets them', () => {
   say('We worked on your house.', [{ ...flown, evidence: ['E1'] }], ['Jordan M., Trinity Park'])(b);
   assert.deepEqual(check(b).problems, []);
 });
+test('new website wording cannot make promises for the company', () => {
+  rejects('on the company\'s behalf', (b) => { b.fixes[0].after = 'Email us and we will reply within one business day.'; });
+  const b = fresh(); b.fixes[0].after = 'We reply the same day.'; b.fixes[0].evidence = ['E9'];
+  assert.equal(check(b).pass, true);
+});
 test('business outreach is mostly to strangers', () => rejects('goodwill, not demand', (b) => {
   b.plan.route = 'accounts'; b.plan.targets.slice(0, 6).forEach((t) => { t.known = true; });
 }));
@@ -178,7 +183,11 @@ test('page text matches quotes despite markup', () => {
   assert.ok(t.includes(plain('We don’t clean roofs')));
 });
 test('private addresses are never opened', async () => {
-  for (const u of ['http://localhost:3000', 'http://169.254.169.254/x', 'http://192.168.1.1', 'http://[::1]/', 'file:///etc/passwd']) assert.equal((await readPage(u)).ok, false, u);
+  for (const u of ['http://localhost:3000', 'http://169.254.169.254/x', 'http://192.168.1.1', 'http://[::1]/', 'http://printer.local/', 'http://app.localhost/', 'file:///etc/passwd']) assert.equal((await readPage(u)).ok, false, u);
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => new Response('<p>Hello</p>');
+  try { assert.equal((await readPage('https://www.localnews.example/story')).ok, true, 'a public name that starts with "local" is fine'); }
+  finally { globalThis.fetch = real; }
 });
 
 test('the built brief is self-contained and escapes what it is given', () => {

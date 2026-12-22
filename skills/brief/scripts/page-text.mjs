@@ -22,7 +22,7 @@ export function textOf(html) {
   return plain(body);
 }
 
-const PRIVATE = /^(localhost|.*\.local|.*\.internal|0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i;
+const PRIVATE = /^(localhost$|.*\.localhost$|.*\.local$|.*\.internal$|0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i;
 
 export async function readPage(url) {
   const u = new URL(url);
