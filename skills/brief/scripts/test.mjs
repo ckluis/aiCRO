@@ -232,6 +232,13 @@ test('private addresses are never opened', async () => {
   try { assert.equal((await readPage('https://www.localnews.example/story')).ok, true, 'a public name that starts with "local" is fine'); }
   finally { globalThis.fetch = real; }
 });
+test('a dropped connection gets one more try', async () => {
+  const real = globalThis.fetch;
+  let tries = 0;
+  globalThis.fetch = async () => { if (!tries++) throw new Error('dropped'); return new Response('<p>Hello</p>'); };
+  try { assert.equal((await readPage('https://a.example')).text, 'hello'); assert.equal(tries, 2); }
+  finally { globalThis.fetch = real; }
+});
 
 test('the built brief is self-contained and escapes what it is given', () => {
   const dir = mkdtempSync(join(tmpdir(), 'aicro-'));

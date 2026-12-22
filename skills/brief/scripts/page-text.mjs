@@ -31,7 +31,15 @@ export function textOf(html) {
 
 const PRIVATE = /^(localhost$|.*\.localhost$|.*\.local$|.*\.internal$|0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[)/i;
 
+/** A busy connection drops requests, so a page that could not be reached gets a second try. */
 export async function readPage(url) {
+  const page = await open(url);
+  if (page.ok || !page.lost) return page;
+  await new Promise((r) => setTimeout(r, 1500));
+  return open(url);
+}
+
+async function open(url) {
   const u = new URL(url);
   if (!/^https?:$/.test(u.protocol) || PRIVATE.test(u.hostname)) return { ok: false, why: 'not a public web address' };
   try {
@@ -39,7 +47,7 @@ export async function readPage(url) {
     if (!res.ok) return { ok: false, why: `the site answered ${res.status}` };
     return { ok: true, text: textOf(await res.text()) };
   } catch (e) {
-    return { ok: false, why: e.name === 'TimeoutError' ? 'timed out' : 'could not be reached' };
+    return { ok: false, lost: true, why: e.name === 'TimeoutError' ? 'timed out' : 'could not be reached' };
   }
 }
 
